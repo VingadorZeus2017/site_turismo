@@ -23,7 +23,11 @@ header .w{display:flex;align-items:center;gap:30px;height:68px}
 nav{display:flex;gap:26px;font-weight:500;font-size:15px;flex:1}
 nav a:hover{color:var(--hi)}
 .tel{font-size:14px;color:#dbe4f3;white-space:nowrap}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;font:600 14px Poppins,sans-serif;background:var(--b);color:#fff;border:0;cursor:pointer;transition:.2s}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;font:600 14px Poppins,sans-serif;background:var(--b);color:#fff;border:0;cursor:pointer;transition:.2s;white-space:nowrap;flex-shrink:0;line-height:1.2}
+nav a,.tel{white-space:nowrap}
+header .hd-actions .bt{height:42px;padding:0 20px}
+header .hd-actions .bt.o{border-radius:99px}
+header .hd-actions .bt:not(.o){border-radius:99px;box-shadow:0 6px 18px #1e90ff55}
 .bt:hover{background:var(--b2)}
 .bt.o{background:none;border:1px solid var(--b);color:var(--hi)}
 .bt.o:hover{background:#1e90ff22}
