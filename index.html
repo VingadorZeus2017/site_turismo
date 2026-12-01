@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema de Gestão de Fretamento | FAN Turismo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f6fa;--ink:#0b1220;--mut:#5b6679;--line:#e1e6ef;--card:#fff;--dark:#05070d;--b:#1e90ff;--b2:#0a6bd6;--hi:#35b6ff;--ok:#12b76a;--warn:#f5a524;--bad:#ef4444;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:14px}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;border-bottom:1px solid #1a2233}
+header .w{max-width:1240px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font:italic 800 24px Poppins,sans-serif;background:linear-gradient(90deg,var(--b),#e8f1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{font-size:7px;letter-spacing:5px;color:#b9c4d8;font-weight:600}
+nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+nav button{background:none;border:0;color:#c9d4e8;font:600 13px Poppins,sans-serif;padding:9px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+nav button:hover{background:#141d30;color:#fff}
+nav button.on{background:var(--b);color:#fff}
+.hd-actions{display:flex;gap:10px;align-items:center}
+/* BUTTONS */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:10px;font:600 13px Poppins,sans-serif;background:var(--b);color:#fff;border:0;cursor:pointer;transition:.2s;white-space:nowrap}
+.bt:hover{background:var(--b2)}
+.bt.o{background:none;border:1px solid #2b3b55;color:#c9d4e8}
+.bt.o:hover{background:#141d30}
+.bt.g{background:var(--ok)}
+.bt.g:hover{background:#0e9b5c}
+.bt.sm{padding:7px 12px;font-size:12px;border-radius:8px}
+/* LAYOUT */
+main{max-width:1240px;margin:auto;padding:26px 20px 80px}
+.view{display:none}.view.on{display:block}
+h1{font-size:24px;letter-spacing:-.5px;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:22px}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--b)}
+.kpi.g::after{background:var(--ok)}.kpi.y::after{background:var(--warn)}.kpi.r::after{background:var(--bad)}
+.kpi span{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.kpi b{display:block;font-size:26px;letter-spacing:-1px;margin-top:6px}
+.kpi small{color:var(--mut);font-size:12px}
+/* TOOLBAR */
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:20px}
+.toolbar label{font-size:12px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px}
+.toolbar select,.toolbar input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:500;color:var(--ink);background:#fff;outline:0}
+.toolbar select:focus,.toolbar input:focus{border-color:var(--b)}
+.spacer{flex:1}
+/* CARDS / TABLES */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{font-size:16px;margin-bottom:4px}
+.card .hint{color:var(--mut);font-size:13px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);padding:10px 10px;border-bottom:2px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fafd}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--ok);font-weight:700}
+.neg{color:var(--bad);font-weight:700}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.tag.urban{background:#e8f1ff;color:#0a6bd6}
+.tag.inter{background:#f3e8ff;color:#7c3aed}
+.tag.mix{background:#fff4e5;color:#b45309}
+.tag.ok{background:#e8f8ef;color:#126b3c}
+.tag.warn{background:#fff7e6;color:#b45309}
+.tag.bad{background:#fdecec;color:#b91c1c}
+/* FORM */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;color:var(--ink);background:#fff;outline:0;width:100%}
+.field input:focus,.field select:focus{border-color:var(--b);box-shadow:0 0 0 3px #1e90ff22}
+.field .chk{flex-direction:row;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0}
+.field .chk input{width:17px;height:17px;accent-color:var(--b)}
+.calc{background:#0b1220;color:#dbe4f3;border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+.calc div span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#8ea0bd;font-weight:700}
+.calc div b{font-size:18px;letter-spacing:-.5px}
+.calc div b.pos{color:#3ddc97}.calc div b.neg{color:#ff7b7b}
+.form-actions{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.form-msg{font-size:13px;font-weight:600;color:var(--bad)}
+/* MAINTENANCE */
+.fleet{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.veh{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.veh .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.veh h3{font-size:16px}
+.veh .plate{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:1px}
+.meter{margin-top:14px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:5px}
+.meter .lbl span{color:var(--mut)}
+.bar{height:9px;border-radius:99px;background:#eef1f6;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--ok);transition:.3s}
+.bar i.w{background:var(--warn)}.bar i.r{background:var(--bad)}
+.veh .kmnow{font-size:12px;color:var(--mut);margin-top:14px}
+.veh .kmnow b{color:var(--ink)}
+/* ALERTS */
+.alerts{display:grid;gap:10px}
+.alert{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;font-size:13px;border:1px solid}
+.alert.w{background:#fff9ee;border-color:#ffe3b0;color:#8a5a06}
+.alert.r{background:#fdecec;border-color:#f8c1c1;color:#a01b1b}
+.alert.ok{background:#eefaf3;border-color:#c4eed9;color:#0f7a4a}
+.alert b{font-weight:700}
+/* BARS CHART */
+.chart{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:170px 1fr 110px;gap:12px;align-items:center;font-size:13px}
+.row .track{background:#eef1f6;border-radius:8px;height:22px;overflow:hidden}
+.row .track i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--hi));border-radius:8px}
+.row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+/* EMPTY */
+.empty{padding:30px;text-align:center;color:var(--mut);font-size:14px}
+/* TOAST */
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#0b1220;color:#fff;padding:13px 22px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 12px 34px #0005;opacity:0;transition:.3s;z-index:99}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* RESPONSIVE */
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr 1fr}.fleet{grid-template-columns:1fr}}
+@media(max-width:700px){header .w{height:auto;padding:12px 16px;flex-wrap:wrap;gap:10px}nav{order:3;width:100%}.hd-actions{margin-left:auto}.kpis,.grid,.calc{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 90px;font-size:12px}main{padding:18px 14px 70px}table{display:block;overflow-x:auto;white-space:nowrap}}
+/* PRINT (PDF) */
+@media print{
+  body{background:#fff}
+  header,.toolbar,.no-print,.hd-actions{display:none!important}
+  main{max-width:none;padding:0}
+  .view{display:none!important}
+  #view-relatorios{display:block!important}
+  .card{border:0;padding:0;margin-bottom:18px}
+  .kpi{border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a href="#" class="logo"><b>FAN</b><small>GESTÃO · FRETAMENTO</small></a>
+  <nav id="nav">
+    <button data-v="dashboard" class="on">📊 Dashboard</button>
+    <button data-v="viagens">🚌 Viagens</button>
+    <button data-v="manutencao">🔧 Manutenção</button>
+    <button data-v="relatorios">💰 Relatórios</button>
+  </nav>
+  <div class="hd-actions">
+    <button class="bt o" id="btnNova">＋ Nova Viagem</button>
+    <button class="bt" id="btnPdf">⬇ Exportar PDF</button>
+  </div>
+</div></header>
+
+<main>
+
+<!-- ===================== DASHBOARD ===================== -->
+<section class="view on" id="view-dashboard">
+  <h1>Dashboard</h1>
+  <p class="sub">Visão geral da operação: lucro, custo por quilômetro e alertas da frota.</p>
+
+  <div class="toolbar no-print">
+    <label>Período
+      <select id="periodType">
+        <option value="month">Mensal</option>
+        <option value="week">Semanal</option>
+      </select>
+    </label>
+    <label id="lblMonth">Mês <input type="month" id="periodMonth"></label>
+    <label id="lblWeek" style="display:none">Semana de <input type="date" id="periodWeek"></label>
+    <div class="spacer"></div>
+    <button class="bt o sm" id="btnExcel">⬇ Exportar Excel (CSV)</button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi g"><span>Lucro acumulado no período</span><b id="kLucro">R$ 0,00</b><small id="kLucroSub">—</small></div>
+    <div class="kpi"><span>Custo por km da frota</span><b id="kCustoKm">R$ 0,00</b><small id="kCustoKmSub">—</small></div>
+    <div class="kpi"><span>Receita do período</span><b id="kReceita">R$ 0,00</b><small id="kReceitaSub">—</small></div>
+    <div class="kpi y"><span>Alertas de manutenção</span><b id="kAlertas">0</b><small id="kAlertasSub">—</small></div>
+  </div>
+
+  <div class="card">
+    <h2>Lucro por veículo</h2>
+    <p class="hint">Resultado líquido (receita − diesel − pedágios/despesas) no período selecionado.</p>
+    <div class="chart" id="chartLucro"><div class="empty">Sem viagens no período.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Alertas de manutenção preventiva</h2>
+    <p class="hint">Baseado na quilometragem atual de cada veículo: óleo (10.000 km), revisão (20.000 km) e pneus (50.000 km).</p>
+    <div class="alerts" id="alertsList"></div>
+  </div>
+</section>
+
+<!-- ===================== VIAGENS ===================== -->
+<section class="view" id="view-viagens">
+  <h1>Cadastro de Viagem</h1>
+  <p class="sub">Registre a rota e o sistema calcula automaticamente diesel, receita e lucro líquido.</p>
+
+  <div class="card no-print">
+    <h2>Nova viagem</h2>
+    <p class="hint">Campos obrigatórios marcados com *. O motor de precificação identifica automaticamente a categoria da viagem.</p>
+    <form id="tripForm">
+      <div class="grid">
+        <div class="field"><label>Veículo *</label>
+          <select id="tVehicle" required></select></div>
+        <div class="field"><label>Motorista *</label>
+          <input id="tDriver" placeholder="Nome do motorista" required></div>
+        <div class="field"><label>Data/hora de saída *</label>
+          <input id="tOut" type="datetime-local" required></div>
+        <div class="field"><label>Data/hora de retorno *</label>
+          <input id="tIn" type="datetime-local" required></div>
+
+        <div class="field"><label>Quilometragem inicial *</label>
+          <input id="tKm0" type="number" min="0" step="1" placeholder="Hodômetro de saída" required></div>
+        <div class="field"><label>Quilometragem final *</label>
+          <input id="tKm1" type="number" min="0" step="1" placeholder="Hodômetro de retorno" required></div>
+        <div class="field"><label>Hodômetro verificado *</label>
+          <label class="chk"><input type="checkbox" id="tOdo" required> Conferido no veículo</label></div>
+        <div class="field"><label>Categoria da viagem</label>
+          <select id="tMode">
+            <option value="auto">⚙ Automático (motor de precificação)</option>
+            <option value="urban">Urbana SP (até 80 km) — diária fixa</option>
+            <option value="inter">Interestadual (acima de 200 km) — taxa/km</option>
+            <option value="mix">Personalizada (diária + km)</option>
+          </select></div>
+
+        <div class="field"><label>Taxa de saída (R$)</label>
+          <input id="tFee" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>Diária fixa (R$ 1.300–1.400)</label>
+          <input id="tDaily" type="number" min="0" step="0.01" value="1350"></div>
+        <div class="field"><label>Taxa por km (R$ 8,50–9,00)</label>
+          <input id="tRate" type="number" min="0" step="0.01" value="8.75"></div>
+        <div class="field"><label>Pedágios / despesas extras (R$)</label>
+          <input id="tToll" type="number" min="0" step="0.01" value="0"></div>
+
+        <div class="field"><label>Preço do diesel (R$/litro)</label>
+          <input id="tDiesel" type="number" min="0" step="0.01" value="6.09"></div>
+        <div class="field"><label>Média de consumo (km/l)</label>
+          <input id="tCons" type="number" min="1" step="0.1" value="4.5"></div>
+        <div class="field" style="grid-column:span 2"><label>&nbsp;</label>
+          <div class="form-msg" id="tMsg"></div></div>
+      </div>
+
+      <div class="calc">
+        <div><span>Distância</span><b id="cDist">0 km</b></div>
+        <div><span>Diesel (litros)</span><b id="cL">0 L</b></div>
+        <div><span>Custo diesel</span><b id="cDiesel">R$ 0,00</b></div>
+        <div><span>Receita da rota</span><b id="cRev">R$ 0,00</b></div>
+        <div><span>Lucro líquido</span><b id="cProfit">R$ 0,00</b></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="bt g" type="submit">✓ Salvar viagem</button>
+        <button class="bt o" type="reset" id="btnClear">Limpar</button>
+        <span class="hint" style="margin:0">Diária urbana padrão R$ 1.350 · Taxa interestadual padrão R$ 8,75/km · Consumo 4 a 5 km/l</span>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Histórico de viagens</h2>
+    <p class="hint">Todas as viagens registradas, com o cálculo financeiro automático.</p>
+    <table>
+      <thead><tr>
+        <th>Veículo</th><th>Motorista</th><th>Saída</th><th>Categoria</th>
+        <th class="num">Km</th><th class="num">Receita</th><th class="num">Custos</th><th class="num">Lucro</th><th class="no-print"></th>
+      </tr></thead>
+      <tbody id="tripRows"></tbody>
+    </table>
+    <div class="empty" id="tripEmpty" style="display:none">Nenhuma viagem registrada ainda.</div>
+  </div>
+</section>
+
+<!-- ===================== MANUTENÇÃO ===================== -->
+<section class="view" id="view-manutencao">
+  <h1>Manutenção Preventiva</h1>
+  <p class="sub">Controle da frota vinculado à quilometragem, com alertas automáticos de revisão, óleo e pneus.</p>
+  <div class="fleet" id="fleetList"></div>
+</section>
+
+<!-- ===================== RELATÓRIOS ===================== -->
+<section class="view" id="view-relatorios">
+  <h1>Relatório Financeiro</h1>
+  <p class="sub">Faturamento por veículo, custos operacionais e margem líquida real no período.</p>
+
+  <div class="toolbar no-print">
+    <label>Período
+      <select id="rPeriodType">
+        <option value="month">Mensal</option>
+        <option value="week">Semanal</option>
+      </select>
+    </label>
+    <label id="rLblMonth">Mês <input type="month" id="rPeriodMonth"></label>
+    <label id="rLblWeek" style="display:none">Semana de <input type="date" id="rPeriodWeek"></label>
+    <div class="spacer"></div>
+    <button class="bt o sm" id="btnExcel2">⬇ Excel (CSV)</button>
+    <button class="bt sm" id="btnPdf2">⬇ PDF</button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span>Faturamento bruto</span><b id="rFat">R$ 0,00</b><small>Receita total das viagens</small></div>
+    <div class="kpi r"><span>Custos operacionais</span><b id="rCusto">R$ 0,00</b><small>Diesel + pedágios/despesas</small></div>
+    <div class="kpi g"><span>Margem líquida</span><b id="rMargem">0%</b><small id="rLucro">Lucro R$ 0,00</small></div>
+    <div class="kpi"><span>Viagens no período</span><b id="rQtd">0</b><small id="rKm">0 km rodados</small></div>
+  </div>
+
+  <div class="card">
+    <h2>Faturamento por veículo</h2>
+    <p class="hint">Detalhamento de receita, custo e margem de cada veículo.</p>
+    <table>
+      <thead><tr>
+        <th>Veículo</th><th class="num">Viagens</th><th class="num">Km rodados</th>
+        <th class="num">Receita</th><th class="num">Diesel</th><th class="num">Despesas</th>
+        <th class="num">Lucro</th><th class="num">Margem</th>
+      </tr></thead>
+      <tbody id="repRows"></tbody>
+    </table>
+    <div class="empty" id="repEmpty" style="display:none">Sem dados no período selecionado.</div>
+  </div>
+
+  <div class="card">
+    <h2>Custos operacionais</h2>
+    <p class="hint">Composição dos custos do período para garantir a cobertura das despesas fixas.</p>
+    <table>
+      <thead><tr><th>Item</th><th class="num">Valor</th><th class="num">% do custo</th></tr></thead>
+      <tbody id="costRows"></tbody>
+    </table>
+  </div>
+
+  <p class="sub" style="font-size:12px">Relatório gerado em <span id="genAt">—</span> · Sistema de Gestão de Fretamento FAN Turismo</p>
+</section>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ================== PERSISTÊNCIA ================== */
+const KEY = "fretamento_db";
+const BRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+const KM  = new Intl.NumberFormat("pt-BR");
+const money = v => BRL.format(isFinite(v)?v:0);
+
+const OIL_KM = 10000, REV_KM = 20000, TIRE_KM = 50000;   // intervalos preventivos
+const URBAN_MAX_KM = 80;                                 // urbano SP: até 80 km / 10h
+const INTER_MIN_KM = 200;                                // interestadual: acima de 200 km
+
+function seed(){
+  const y = new Date().getFullYear(), m = new Date().getMonth();
+  const d = (day,h=8)=>{const t=new Date(y,m,day,h,0);return isoLocal(t);};
+  return {
+    vehicles:[
+      {id:"V01", name:"Volare DW9 — 01", plate:"BRA1E09", km:184320, lastOil:178000, lastRev:172000, lastTire:141000},
+      {id:"V02", name:"Volare DW9 — 02", plate:"BRA2E18", km:129870, lastOil:124500, lastRev:119000, lastTire:96000},
+      {id:"V03", name:"Volare DW9 — 03", plate:"BRA3E27", km:97450,  lastOil:96200,  lastRev:88000,  lastTire:61000},
+      {id:"V04", name:"Volare DW9 — 04", plate:"BRA4E36", km:52110,  lastOil:47800,  lastRev:41000,  lastTire:22000}
+    ],
+    trips:[
+      mkTrip("V01","Carlos Mendes", d(3,8),  d(3,20),  183100,183560, {fee:0,daily:1350,rate:8.75,toll:0}),
+      mkTrip("V02","Paulo Rocha",   d(5,7),  d(6,18),  128600,129240, {fee:0,daily:1350,rate:8.75,toll:0}),
+      mkTrip("V01","Carlos Mendes", d(8,6),  d(10,20), 183560,184320, {fee:0,daily:0,rate:8.75,toll:412.90,inter:true}),
+      mkTrip("V03","Ana Souza",     d(12,8), d(12,19), 96800, 97450,  {fee:0,daily:1350,rate:8.75,toll:0}),
+      mkTrip("V04","Rafael Lima",   d(15,6), d(16,21), 51200, 52110,  {fee:0,daily:0,rate:8.75,toll:286.40,inter:true}),
+      mkTrip("V02","Paulo Rocha",   d(18,7), d(18,20), 129240,129870, {fee:350,daily:1350,rate:8.75,toll:0})
+    ]
+  };
+}
+function isoLocal(dt){
+  const p=n=>String(n).padStart(2,"0");
+  return dt.getFullYear()+"-"+p(dt.getMonth()+1)+"-"+p(dt.getDate())+"T"+p(dt.getHours())+":"+p(dt.getMinutes());
+}
+function mkTrip(vehicleId,driver,out,back,km0,km1,extra){
+  const km = km1-km0;
+  const mode = extra.inter ? "inter" : "urban";
+  const revenue = (extra.fee||0) + (mode==="urban" ? extra.daily : km*extra.rate);
+  const liters = km/4.5, dieselCost = liters*6.09, tolls = extra.toll||0;
+  return {
+    id:"T"+Math.random().toString(36).slice(2,9),
+    vehicleId, driver, out, in:back, km0, km1, odo:true, mode,
+    fee:extra.fee||0, daily:extra.daily||0, rate:extra.rate||0,
+    toll:tolls, diesel:6.09, cons:4.5,
+    revenue, dieselCost, cost:dieselCost+tolls, profit:revenue-dieselCost-tolls,
+    createdAt:out
+  };
+}
+
+let db;
+try{ db = JSON.parse(localStorage.getItem(KEY)); }catch(e){ db=null; }
+if(!db || !Array.isArray(db.vehicles) || !db.vehicles.length){ db = seed(); }
+// saneamento de viagens antigas
+db.trips = (db.trips||[]).map(t=>{
+  if(typeof t.revenue !== "number"){
+    const km = (t.km1||0)-(t.km0||0);
+    const rev = (t.mode==="urban"? (t.daily||0) : km*(t.rate||0)) + (t.fee||0);
+    const dc = km/(t.cons||4.5)*(t.diesel||6.09);
+    t.revenue=rev; t.dieselCost=dc; t.profit=rev-dc-(t.toll||0);
+  }
+  return t;
+});
+function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
+save();
+
+/* ================== CÁLCULO / MOTOR DE PRECIFICAÇÃO ================== */
+function resolveMode(mode, km){
+  if(mode && mode!=="auto") return mode;
+  if(km <= URBAN_MAX_KM) return "urban";       // urbano SP: até 80 km / 10 h → diária fixa
+  if(km > INTER_MIN_KM)  return "inter";       // interestadual: acima de 200 km → taxa variável
+  return "mix";                                // intermediário: personalizado
+}
+const MODE_LABEL = {urban:"Urbana SP", inter:"Interestadual", mix:"Personalizada"};
+
+function calcTrip(f){
+  const km = Math.max(0, (Number(f.km1)||0) - (Number(f.km0)||0));
+  const mode = resolveMode(f.mode, km);
+  const fee = Number(f.fee)||0, daily = Number(f.daily)||0, rate = Number(f.rate)||0;
+  const revenue = fee + (mode==="urban" ? daily : mode==="inter" ? km*rate : daily + km*rate);
+  const cons = Number(f.cons)||4.5;
+  const liters = km/cons;
+  const dieselCost = liters*(Number(f.diesel)||0);
+  const tolls = Number(f.toll)||0;
+  const cost = dieselCost + tolls;
+  return {km, mode, revenue, liters, dieselCost, tolls, cost, profit: revenue - cost};
+}
+
+/* ================== PERÍODOS ================== */
+function periodRange(type, val){
+  const now = new Date();
+  if(type==="week"){
+    const base = val ? new Date(val+"T00:00") : new Date(now);
+    const day = (base.getDay()+6)%7;               // segunda = 0
+    const s = new Date(base); s.setDate(base.getDate()-day); s.setHours(0,0,0,0);
+    const e = new Date(s); e.setDate(s.getDate()+7);
+    return {s, e, label:"Semana de "+s.toLocaleDateString("pt-BR")};
+  }
+  let y, m;
+  if(val){ [y,m] = val.split("-").map(Number); m-=1; }
+  else { y = now.getFullYear(); m = now.getMonth(); }
+  const s = new Date(y,m,1), e = new Date(y,m+1,1);
+  return {s, e, label:new Date(y,m,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})};
+}
+function currentPeriod(prefix){
+  const type = document.getElementById(prefix+"PeriodType").value;
+  const val = document.getElementById(prefix+(type==="week"?"PeriodWeek":"PeriodMonth")).value;
+  return periodRange(type,val);
+}
+function tripsIn(r){
+  return db.trips.filter(t=>{
+    const d = new Date(t.out);
+    return d>=r.s && d<r.e;
+  });
+}
+
+/* ================== NAVEGAÇÃO ================== */
+const views = {dashboard:"view-dashboard", viagens:"view-viagens", manutencao:"view-manutencao", relatorios:"view-relatorios"};
+function go(v){
+  document.querySelectorAll(".view").forEach(s=>s.classList.remove("on"));
+  document.getElementById(views[v]).classList.add("on");
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  renderAll();
+  window.scrollTo({top:0});
+}
+document.getElementById("nav").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-v]"); if(b) go(b.dataset.v);
+});
+document.getElementById("btnNova").onclick = ()=>{ go("viagens"); setTimeout(()=>document.getElementById("tDriver").focus(),80); };
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove("on"), 3200);
+}
+
+/* ================== MANUTENÇÃO ================== */
+function vehStatus(v){
+  const items = [
+    {k:"Óleo do motor", last:v.lastOil, iv:OIL_KM},
+    {k:"Revisão completa", last:v.lastRev, iv:REV_KM},
+    {k:"Pneus", last:v.lastTire, iv:TIRE_KM}
+  ];
+  let worst = "ok", next = null;
+  const out = items.map(it=>{
+    const used = Math.max(0, v.km - it.last);
+    const pct = Math.min(100, Math.round(used/it.iv*100));
+    const rest = it.iv - used;
+    let st = "ok"; if(pct>=100) st="bad"; else if(pct>=80) st="warn";
+    if(st==="bad") worst="bad"; else if(st==="warn" && worst==="ok") worst="warn";
+    if(rest<=OIL_KM && (!next || rest<next.rest)) next = {k:it.k, rest};
+    return {...it, used, pct, rest, st};
+  });
+  return {items:out, worst, next};
+}
+
+function renderFleet(){
+  const box = document.getElementById("fleetList");
+  box.innerHTML = db.vehicles.map(v=>{
+    const s = vehStatus(v);
+    const badge = s.worst==="bad" ? '<span class="tag bad">Revisão vencida</span>'
+               : s.worst==="warn" ? '<span class="tag warn">Atenção</span>'
+               : '<span class="tag ok">Em dia</span>';
+    const meters = s.items.map(it=>`
+      <div class="meter">
+        <div class="lbl"><span>${it.k}</span><b>${it.pct}%</b></div>
+        <div class="bar"><i class="${it.st==="bad"?"r":it.st==="warn"?"w":""}" style="width:${it.pct}%"></i></div>
+        <div class="lbl" style="margin-top:4px"><span>Última em ${KM.format(it.last)} km</span><span>${it.rest>0? KM.format(it.rest)+" km p/ troca":"vencido!"}</span></div>
+      </div>`).join("");
+    return `<div class="veh">
+      <div class="top"><div><h3>${v.name}</h3><div class="plate">${v.plate}</div></div>${badge}</div>
+      <div class="kmnow">Quilometragem atual: <b>${KM.format(v.km)} km</b>${s.next?` · próxima: <b>${s.next.k}</b> em ${KM.format(Math.max(0,s.next.rest))} km`:""}</div>
+      ${meters}
+    </div>`;
+  }).join("");
+}
+
+function alertData(){
+  const arr = [];
+  db.vehicles.forEach(v=>{
+    const s = vehStatus(v);
+    s.items.forEach(it=>{
+      if(it.st==="bad") arr.push({lvl:"r", txt:`<b>${v.name}</b> — ${it.k} vencida (${KM.format(v.km)} km, intervalo de ${KM.format(it.iv)} km).`});
+      else if(it.st==="warn") arr.push({lvl:"w", txt:`<b>${v.name}</b> — ${it.k} próxima: faltam ${KM.format(it.rest)} km.`});
+    });
+  });
+  if(!arr.length) arr.push({lvl:"ok", txt:"Nenhum alerta. Toda a frota está dentro dos intervalos preventivos."});
+  return arr;
+}
+
+/* ================== DASHBOARD ================== */
+function renderDashboard(){
+  const r = currentPeriod("");
+  const list = tripsIn(r);
+  const receita = list.reduce((s,t)=>s+t.revenue,0);
+  const custo   = list.reduce((s,t)=>s+t.cost,0);
+  const lucro   = receita - custo;
+  const km      = list.reduce((s,t)=>s+(t.km1-t.km0),0);
+  const custoKm = km? custo/km : 0;
+  const alerts = alertData();
+  const pend = alerts.filter(a=>a.lvl!=="ok").length;
+
+  document.getElementById("kLucro").textContent = money(lucro);
+  document.getElementById("kLucro").className = lucro>=0? "pos":"neg";
+  document.getElementById("kLucro").style.color = lucro>=0? "":"";
+  document.getElementById("kLucroSub").textContent = list.length+" viagens · "+r.label;
+  document.getElementById("kCustoKm").textContent = money(custoKm);
+  document.getElementById("kCustoKmSub").textContent = KM.format(km)+" km rodados";
+  document.getElementById("kReceita").textContent = money(receita);
+  document.getElementById("kReceitaSub").textContent = "Custos: "+money(custo);
+  document.getElementById("kAlertas").textContent = pend;
+  document.getElementById("kAlertasSub").textContent = pend? "itens exigem atenção" : "frota em dia";
+
+  // gráfico por veículo
+  const byV = {};
+  list.forEach(t=>{ (byV[t.vehicleId] = byV[t.vehicleId]||{p:0,km:0}); byV[t.vehicleId].p+=t.profit; byV[t.vehicleId].km+=(t.km1-t.km0); });
+  const rows = db.vehicles.map(v=>({v, p:(byV[v.id]||{}).p||0, km:(byV[v.id]||{}).km||0}));
+  const max = Math.max(1, ...rows.map(r2=>Math.abs(r2.p)));
+  document.getElementById("chartLucro").innerHTML = rows.map(r2=>`
+    <div class="row">
+      <div><b>${r2.v.name}</b><br><span style="color:var(--mut);font-size:12px">${KM.format(r2.km)} km</span></div>
+      <div class="track"><i style="width:${Math.round(Math.abs(r2.p)/max*100)}%;${r2.p<0?'background:linear-gradient(90deg,#ef4444,#f87171)':''}"></i></div>
+      <div class="v ${r2.p>=0?'pos':'neg'}">${money(r2.p)}</div>
+    </div>`).join("");
+
+  document.getElementById("alertsList").innerHTML = alerts.map(a=>`<div class="alert ${a.lvl}">${a.lvl==="r"?"⛔":a.lvl==="w"?"⚠️":"✅"} <div>${a.txt}</div></div>`).join("");
+}
+
+/* ================== VIAGENS ================== */
+function fillVehicles(){
+  const sel = document.getElementById("tVehicle");
+  const cur = sel.value;
+  sel.innerHTML = db.vehicles.map(v=>`<option value="${v.id}">${v.name} · ${v.plate} · ${KM.format(v.km)} km</option>`).join("");
+  if(cur) sel.value = cur;
+}
+function renderTrips(){
+  const rows = db.trips.slice().sort((a,b)=> new Date(b.out)-new Date(a.out)).map(t=>{
+    const v = db.vehicles.find(x=>x.id===t.vehicleId) || {name:t.vehicleId};
+    const km = t.km1-t.km0;
+    return `<tr>
+      <td><b>${v.name}</b></td>
+      <td>${t.driver}</td>
+      <td>${new Date(t.out).toLocaleDateString("pt-BR")} ${new Date(t.out).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</td>
+      <td><span class="tag ${t.mode==="urban"?"urban":t.mode==="inter"?"inter":"mix"}">${MODE_LABEL[t.mode]||t.mode}</span></td>
+      <td class="num">${KM.format(km)}</td>
+      <td class="num">${money(t.revenue)}</td>
+      <td class="num">${money(t.cost ?? (t.dieselCost+(t.toll||0)))}</td>
+      <td class="num ${t.profit>=0?'pos':'neg'}">${money(t.profit)}</td>
+      <td class="no-print"><button class="bt o sm" data-del="${t.id}">Excluir</button></td>
+    </tr>`;
+  }).join("");
+  document.getElementById("tripRows").innerHTML = rows;
+  document.getElementById("tripEmpty").style.display = rows? "none":"block";
+}
+document.getElementById("tripRows").addEventListener("click", e=>{
+  const id = e.target.dataset && e.target.dataset.del;
+  if(!id) return;
+  if(!confirm("Excluir esta viagem?")) return;
+  db.trips = db.trips.filter(t=>t.id!==id);
+  save(); renderAll(); toast("Viagem excluída.");
+});
+
+/* formulário */
+function readForm(){
+  return {
+    vehicleId:document.getElementById("tVehicle").value,
+    driver:document.getElementById("tDriver").value.trim(),
+    out:document.getElementById("tOut").value,
+    in:document.getElementById("tIn").value,
+    km0:Number(document.getElementById("tKm0").value),
+    km1:Number(document.getElementById("tKm1").value),
+    odo:document.getElementById("tOdo").checked,
+    mode:document.getElementById("tMode").value,
+    fee:Number(document.getElementById("tFee").value),
+    daily:Number(document.getElementById("tDaily").value),
+    rate:Number(document.getElementById("tRate").value),
+    toll:Number(document.getElementById("tToll").value),
+    diesel:Number(document.getElementById("tDiesel").value),
+    cons:Number(document.getElementById("tCons").value)
+  };
+}
+function liveCalc(){
+  const f = readForm();
+  const c = calcTrip(f);
+  document.getElementById("cDist").textContent = KM.format(c.km)+" km";
+  document.getElementById("cL").textContent = c.liters.toFixed(1)+" L";
+  document.getElementById("cDiesel").textContent = money(c.dieselCost);
+  document.getElementById("cRev").textContent = money(c.revenue);
+  const p = document.getElementById("cProfit");
+  p.textContent = money(c.profit);
+  p.className = c.profit>=0? "pos":"neg";
+  const msg = document.getElementById("tMsg");
+  if(f.km1 && f.km0 && c.km<=0){ msg.textContent="A quilometragem final deve ser maior que a inicial."; return c; }
+  msg.textContent = c.km>INTER_MIN_KM ? "✓ Interesseadual: aplicada a taxa variável por km."
+                  : c.km<=URBAN_MAX_KM ? "✓ Urbano SP (≤80 km): aplicada a diária fixa."
+                  : c.km>0 ? "Categoria intermediária: use diária + taxa/km conforme combinado." : "";
+  msg.style.color = "var(--mut)";
+  return c;
+}
+["tKm0","tKm1","tMode","tFee","tDaily","tRate","tToll","tDiesel","tCons"].forEach(id=>{
+  document.getElementById(id).addEventListener("input", ()=>{
+    const km = (Number(document.getElementById("tKm1").value)||0)-(Number(document.getElementById("tKm0").value)||0);
+    const auto = resolveMode(document.getElementById("tMode").value, km);
+    if(document.getElementById("tMode").value==="auto"){
+      document.getElementById("tDaily").disabled = auto==="inter";
+      document.getElementById("tRate").disabled = auto==="urban";
+    } else {
+      document.getElementById("tDaily").disabled = false;
+      document.getElementById("tRate").disabled = false;
+    }
+    liveCalc();
+  });
+});
+document.getElementById("tripForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const f = readForm();
+  const msg = document.getElementById("tMsg");
+  msg.style.color="var(--bad)";
+  if(!f.driver){ msg.textContent="Informe o motorista."; return; }
+  if(!f.out || !f.in){ msg.textContent="Informe data/hora de saída e retorno."; return; }
+  if(new Date(f.in) <= new Date(f.out)){ msg.textContent="O retorno deve ser posterior à saída."; return; }
+  if(!(f.km1>f.km0)){ msg.textContent="A quilometragem final deve ser maior que a inicial."; return; }
+  if(!f.odo){ msg.textContent="Confirme a verificação do hodômetro."; return; }
+  if(!(f.cons>=1)){ msg.textContent="Informe a média de consumo (km/l)."; return; }
+
+  const c = calcTrip(f);
+  const trip = {...f, ...c, id:"T"+Date.now().toString(36), createdAt:new Date().toISOString()};
+  db.trips.push(trip);
+  const veh = db.vehicles.find(v=>v.id===f.vehicleId);
+  if(veh && f.km1>veh.km) veh.km = f.km1;   // atualiza hodômetro da frota
+  save();
+  e.target.reset();
+  document.getElementById("tFee").value=0; document.getElementById("tDaily").value=1350;
+  document.getElementById("tRate").value=8.75; document.getElementById("tToll").value=0;
+  document.getElementById("tDiesel").value=6.09; document.getElementById("tCons").value=4.5;
+  document.getElementById("tOdo").checked=false;
+  fillVehicles(); liveCalc();
+  renderAll();
+  toast("Viagem salva! Lucro da rota: "+money(c.profit));
+});
+document.getElementById("btnClear").onclick = ()=>{ setTimeout(()=>{ document.getElementById("tOdo").checked=false; liveCalc(); },0); };
+
+/* ================== RELATÓRIOS ================== */
+function renderReports(){
+  const r = currentPeriod("r");
+  const list = tripsIn(r);
+  const receita = list.reduce((s,t)=>s+t.revenue,0);
+  const diesel  = list.reduce((s,t)=>s+t.dieselCost,0);
+  const desp    = list.reduce((s,t)=>s+(t.toll||0),0);
+  const custo   = diesel+desp;
+  const lucro   = receita-custo;
+  const margem  = receita? lucro/receita*100 : 0;
+  const km      = list.reduce((s,t)=>s+(t.km1-t.km0),0);
+
+  document.getElementById("rFat").textContent = money(receita);
+  document.getElementById("rCusto").textContent = money(custo);
+  document.getElementById("rMargem").textContent = margem.toFixed(1)+"%";
+  document.getElementById("rLucro").textContent = "Lucro "+money(lucro);
+  document.getElementById("rQtd").textContent = list.length;
+  document.getElementById("rKm").textContent = KM.format(km)+" km rodados";
+  document.getElementById("genAt").textContent = new Date().toLocaleString("pt-BR");
+
+  const byV = {};
+  list.forEach(t=>{ const b = byV[t.vehicleId] = byV[t.vehicleId]||{n:0,km:0,rev:0,d:0,x:0};
+    b.n++; b.km+=t.km1-t.km0; b.rev+=t.revenue; b.d+=t.dieselCost; b.x+=(t.toll||0); });
+  const rows = db.vehicles.filter(v=>byV[v.id]).map(v=>{
+    const b = byV[v.id], luc=b.rev-b.d-b.x, mar=b.rev? luc/b.rev*100:0;
+    return `<tr><td><b>${v.name}</b><br><span style="color:var(--mut);font-size:12px">${v.plate}</span></td>
+      <td class="num">${b.n}</td><td class="num">${KM.format(b.km)}</td>
+      <td class="num">${money(b.rev)}</td><td class="num">${money(b.d)}</td><td class="num">${money(b.x)}</td>
+      <td class="num ${luc>=0?'pos':'neg'}">${money(luc)}</td>
+      <td class="num ${mar>=0?'pos':'neg'}">${mar.toFixed(1)}%</td></tr>`;
+  }).join("");
+  document.getElementById("repRows").innerHTML = rows;
+  document.getElementById("repEmpty").style.display = rows? "none":"block";
+
+  const totalCusto = custo||1;
+  document.getElementById("costRows").innerHTML = [
+    ["Diesel da frota (4–5 km/l)", diesel],
+    ["Pedágios e despesas extras", desp],
+    ["Receita total (faturamento)", receita],
+    ["Resultado líquido", lucro]
+  ].map(([k,v],i)=>`<tr><td>${k}</td><td class="num ${i===3?(v>=0?'pos':'neg'):''}">${money(v)}</td>
+      <td class="num">${i<2? (v/totalCusto*100).toFixed(1)+"%" : "—"}</td></tr>`).join("");
+}
+
+/* ================== EXPORTAÇÕES ================== */
+function csvCell(v){ const s=String(v??""); return /[";\n]/.test(s)? '"'+s.replace(/"/g,'""')+'"' : s; }
+function exportCSV(){
+  const r = currentPeriod("r");
+  const list = tripsIn(r);
+  const head = ["Veículo","Placa","Motorista","Saída","Categoria","Km inicial","Km final","Distância km","Receita","Diesel","Pedágios","Lucro"];
+  const body = list.map(t=>{
+    const v = db.vehicles.find(x=>x.id===t.vehicleId)||{name:t.vehicleId,plate:""};
+    return [v.name,v.plate,t.driver,new Date(t.out).toLocaleString("pt-BR"),MODE_LABEL[t.mode]||t.mode,
+      t.km0,t.km1,t.km1-t.km0,t.revenue.toFixed(2),t.dieselCost.toFixed(2),(t.toll||0).toFixed(2),t.profit.toFixed(2)];
+  });
+  const csv = "\uFEFF"+[head,...body].map(row=>row.map(csvCell).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download = "relatorio-fretamento-"+new Date().toISOString().slice(0,10)+".csv";
+  a.click(); URL.revokeObjectURL(a.href);
+  toast("Relatório Excel (CSV) exportado.");
+}
+function exportPDF(){ go("relatorios"); setTimeout(()=>window.print(), 250); }
+
+document.getElementById("btnExcel").onclick = exportCSV;
+document.getElementById("btnExcel2").onclick = exportCSV;
+document.getElementById("btnPdf").onclick = exportPDF;
+document.getElementById("btnPdf2").onclick = exportPDF;
+
+/* ================== PERÍODO: eventos ================== */
+function bindPeriod(prefix){
+  const isReport = prefix==="r";
+  const type = document.getElementById(isReport? "rPeriodType":"periodType");
+  const wrapM = document.getElementById(isReport? "rLblMonth":"lblMonth");
+  const wrapW = document.getElementById(isReport? "rLblWeek":"lblWeek");
+  const inpM = document.getElementById(isReport? "rPeriodMonth":"periodMonth");
+  const inpW = document.getElementById(isReport? "rPeriodWeek":"periodWeek");
+  type.addEventListener("change", ()=>{
+    const w = type.value==="week";
+    wrapM.style.display = w? "none":"";
+    wrapW.style.display = w? "":"none";
+    renderAll();
+  });
+  inpM.addEventListener("change", renderAll);
+  inpW.addEventListener("change", renderAll);
+}
+bindPeriod("");
+bindPeriod("r");
+
+/* ================== INIT ================== */
+function renderAll(){
+  const v = document.querySelector(".view.on");
+  const which = v? v.id : "view-dashboard";
+  if(which==="view-dashboard") renderDashboard();
+  if(which==="view-viagens") { fillVehicles(); renderTrips(); }
+  if(which==="view-manutencao") renderFleet();
+  if(which==="view-relatorios") renderReports();
+}
+function initDefaults(){
+  const now = new Date(), p=n=>String(n).padStart(2,"0");
+  const month = now.getFullYear()+"-"+p(now.getMonth()+1);
+  document.getElementById("periodMonth").value = month;
+  document.getElementById("rPeriodMonth").value = month;
+  document.getElementById("periodWeek").value = now.toISOString().slice(0,10);
+  document.getElementById("rPeriodWeek").value = now.toISOString().slice(0,10);
+  const t = p(now.getHours())+":"+p(now.getMinutes());
+  document.getElementById("tOut").value = now.toISOString().slice(0,10)+"T"+t;
+  const later = new Date(now.getTime()+8*3600e3);
+  document.getElementById("tIn").value = later.toISOString().slice(0,10)+"T"+p(later.getHours())+":"+p(later.getMinutes());
+}
+initDefaults();
+fillVehicles();
+liveCalc();
+renderAll();
+</script>
+</body>
+</html>
