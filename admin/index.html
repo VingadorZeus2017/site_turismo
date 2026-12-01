@@ -78,7 +78,7 @@ tbody tr:hover{background:#f8fafd}
 .field input:focus,.field select:focus{border-color:var(--b);box-shadow:0 0 0 3px #1e90ff22}
 .field .chk{flex-direction:row;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0}
 .field .chk input{width:17px;height:17px;accent-color:var(--b)}
-.calc{background:#0b1220;color:#dbe4f3;border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+.calc{background:#0b1220;color:#dbe4f3;border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:18px}
 .calc div span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#8ea0bd;font-weight:700}
 .calc div b{font-size:18px;letter-spacing:-.5px}
 .calc div b.pos{color:#3ddc97}.calc div b.neg{color:#ff7b7b}
@@ -229,6 +229,12 @@ tbody tr:hover{background:#f8fafd}
           <input id="tRate" type="number" min="0" step="0.01" value="8.75"></div>
         <div class="field"><label>Pedágios / despesas extras (R$)</label>
           <input id="tToll" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>Custo do km rodado (R$/km)</label>
+          <input id="tKmCost" type="number" min="0" step="0.01" value="1.10"></div>
+        <div class="field"><label>Despesa com alimentação (R$)</label>
+          <input id="tFood" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>Custo do motorista (R$)</label>
+          <input id="tMotCost" type="number" min="0" step="0.01" value="0"></div>
 
         <div class="field"><label>Preço do diesel (R$/litro)</label>
           <input id="tDiesel" type="number" min="0" step="0.01" value="6.09"></div>
@@ -242,6 +248,7 @@ tbody tr:hover{background:#f8fafd}
         <div><span>Distância</span><b id="cDist">0 km</b></div>
         <div><span>Diesel (litros)</span><b id="cL">0 L</b></div>
         <div><span>Custo diesel</span><b id="cDiesel">R$ 0,00</b></div>
+        <div><span>Km + extras</span><b id="cExtra">R$ 0,00</b></div>
         <div><span>Receita da rota</span><b id="cRev">R$ 0,00</b></div>
         <div><span>Lucro líquido</span><b id="cProfit">R$ 0,00</b></div>
       </div>
@@ -249,7 +256,7 @@ tbody tr:hover{background:#f8fafd}
       <div class="form-actions">
         <button class="bt g" type="submit">✓ Salvar viagem</button>
         <button class="bt o" type="reset" id="btnClear">Limpar</button>
-        <span class="hint" style="margin:0">Diária urbana padrão R$ 1.350 · Taxa interestadual padrão R$ 8,75/km · Consumo 4 a 5 km/l</span>
+        <span class="hint" style="margin:0">Diária urbana padrão R$ 1.350 · Taxa interestadual padrão R$ 8,75/km · Custo do km R$ 1,10 · Consumo 4 a 5 km/l</span>
       </div>
     </form>
   </div>
@@ -307,7 +314,7 @@ tbody tr:hover{background:#f8fafd}
     <table>
       <thead><tr>
         <th>Veículo</th><th class="num">Viagens</th><th class="num">Km rodados</th>
-        <th class="num">Receita</th><th class="num">Diesel</th><th class="num">Despesas</th>
+        <th class="num">Receita</th><th class="num">Diesel</th><th class="num">Demais custos</th>
         <th class="num">Lucro</th><th class="num">Margem</th>
       </tr></thead>
       <tbody id="repRows"></tbody>
@@ -372,12 +379,14 @@ function mkTrip(vehicleId,driver,out,back,km0,km1,extra){
   const mode = extra.inter ? "inter" : "urban";
   const revenue = (extra.fee||0) + (mode==="urban" ? extra.daily : km*extra.rate);
   const liters = km/4.5, dieselCost = liters*6.09, tolls = extra.toll||0;
+  const kmCost = km*1.10, food = 0, motCost = 0;
+  const cost = dieselCost+tolls+kmCost+food+motCost;
   return {
     id:"T"+Math.random().toString(36).slice(2,9),
     vehicleId, driver, out, in:back, km0, km1, odo:true, mode,
     fee:extra.fee||0, daily:extra.daily||0, rate:extra.rate||0,
-    toll:tolls, diesel:6.09, cons:4.5,
-    revenue, dieselCost, cost:dieselCost+tolls, profit:revenue-dieselCost-tolls,
+    toll:tolls, diesel:6.09, cons:4.5, kmCostRate:1.10, kmCost, food, motCost,
+    revenue, dieselCost, cost, profit:revenue-cost,
     createdAt:out
   };
 }
@@ -385,14 +394,20 @@ function mkTrip(vehicleId,driver,out,back,km0,km1,extra){
 let db;
 try{ db = JSON.parse(localStorage.getItem(KEY)); }catch(e){ db=null; }
 if(!db || !Array.isArray(db.vehicles) || !db.vehicles.length){ db = seed(); }
-// saneamento de viagens antigas
+// saneamento de viagens antigas (adiciona custo de km, alimentação e motorista)
 db.trips = (db.trips||[]).map(t=>{
+  const km = (t.km1||0)-(t.km0||0);
   if(typeof t.revenue !== "number"){
-    const km = (t.km1||0)-(t.km0||0);
     const rev = (t.mode==="urban"? (t.daily||0) : km*(t.rate||0)) + (t.fee||0);
     const dc = km/(t.cons||4.5)*(t.diesel||6.09);
-    t.revenue=rev; t.dieselCost=dc; t.profit=rev-dc-(t.toll||0);
+    t.revenue=rev; t.dieselCost=dc;
   }
+  if(typeof t.kmCostRate !== "number") t.kmCostRate = 1.10;
+  if(typeof t.kmCost !== "number") t.kmCost = km*t.kmCostRate;
+  if(typeof t.food !== "number") t.food = 0;
+  if(typeof t.motCost !== "number") t.motCost = 0;
+  t.cost = (t.dieselCost||0)+(t.toll||0)+t.kmCost+t.food+t.motCost;
+  t.profit = (t.revenue||0)-t.cost;
   return t;
 });
 function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -416,8 +431,12 @@ function calcTrip(f){
   const liters = km/cons;
   const dieselCost = liters*(Number(f.diesel)||0);
   const tolls = Number(f.toll)||0;
-  const cost = dieselCost + tolls;
-  return {km, mode, revenue, liters, dieselCost, tolls, cost, profit: revenue - cost};
+  const kmCostRate = Number(f.kmCostRate)||0;
+  const kmCost = km*kmCostRate;                 // custo do km rodado (padrão R$ 1,10/km)
+  const food = Number(f.food)||0;               // despesa com alimentação
+  const motCost = Number(f.motCost)||0;         // custo do motorista
+  const cost = dieselCost + tolls + kmCost + food + motCost;
+  return {km, mode, revenue, liters, dieselCost, tolls, kmCostRate, kmCost, food, motCost, cost, profit: revenue - cost};
 }
 
 /* ================== PERÍODOS ================== */
@@ -609,6 +628,9 @@ function readForm(){
     daily:Number(document.getElementById("tDaily").value),
     rate:Number(document.getElementById("tRate").value),
     toll:Number(document.getElementById("tToll").value),
+    kmCostRate:Number(document.getElementById("tKmCost").value),
+    food:Number(document.getElementById("tFood").value),
+    motCost:Number(document.getElementById("tMotCost").value),
     diesel:Number(document.getElementById("tDiesel").value),
     cons:Number(document.getElementById("tCons").value)
   };
@@ -619,6 +641,7 @@ function liveCalc(){
   document.getElementById("cDist").textContent = KM.format(c.km)+" km";
   document.getElementById("cL").textContent = c.liters.toFixed(1)+" L";
   document.getElementById("cDiesel").textContent = money(c.dieselCost);
+  document.getElementById("cExtra").textContent = money(c.kmCost + c.food + c.motCost);
   document.getElementById("cRev").textContent = money(c.revenue);
   const p = document.getElementById("cProfit");
   p.textContent = money(c.profit);
@@ -631,7 +654,7 @@ function liveCalc(){
   msg.style.color = "var(--mut)";
   return c;
 }
-["tKm0","tKm1","tMode","tFee","tDaily","tRate","tToll","tDiesel","tCons"].forEach(id=>{
+["tKm0","tKm1","tMode","tFee","tDaily","tRate","tToll","tKmCost","tFood","tMotCost","tDiesel","tCons"].forEach(id=>{
   document.getElementById(id).addEventListener("input", ()=>{
     const km = (Number(document.getElementById("tKm1").value)||0)-(Number(document.getElementById("tKm0").value)||0);
     const auto = resolveMode(document.getElementById("tMode").value, km);
@@ -666,6 +689,8 @@ document.getElementById("tripForm").addEventListener("submit", e=>{
   e.target.reset();
   document.getElementById("tFee").value=0; document.getElementById("tDaily").value=1350;
   document.getElementById("tRate").value=8.75; document.getElementById("tToll").value=0;
+  document.getElementById("tKmCost").value=1.10; document.getElementById("tFood").value=0;
+  document.getElementById("tMotCost").value=0;
   document.getElementById("tDiesel").value=6.09; document.getElementById("tCons").value=4.5;
   document.getElementById("tOdo").checked=false;
   fillVehicles(); liveCalc();
@@ -681,7 +706,10 @@ function renderReports(){
   const receita = list.reduce((s,t)=>s+t.revenue,0);
   const diesel  = list.reduce((s,t)=>s+t.dieselCost,0);
   const desp    = list.reduce((s,t)=>s+(t.toll||0),0);
-  const custo   = diesel+desp;
+  const kmC     = list.reduce((s,t)=>s+(t.kmCost||0),0);
+  const food    = list.reduce((s,t)=>s+(t.food||0),0);
+  const mot     = list.reduce((s,t)=>s+(t.motCost||0),0);
+  const custo   = diesel+desp+kmC+food+mot;
   const lucro   = receita-custo;
   const margem  = receita? lucro/receita*100 : 0;
   const km      = list.reduce((s,t)=>s+(t.km1-t.km0),0);
@@ -696,7 +724,8 @@ function renderReports(){
 
   const byV = {};
   list.forEach(t=>{ const b = byV[t.vehicleId] = byV[t.vehicleId]||{n:0,km:0,rev:0,d:0,x:0};
-    b.n++; b.km+=t.km1-t.km0; b.rev+=t.revenue; b.d+=t.dieselCost; b.x+=(t.toll||0); });
+    b.n++; b.km+=t.km1-t.km0; b.rev+=t.revenue; b.d+=t.dieselCost;
+    b.x+=(t.toll||0)+(t.kmCost||0)+(t.food||0)+(t.motCost||0); });
   const rows = db.vehicles.filter(v=>byV[v.id]).map(v=>{
     const b = byV[v.id], luc=b.rev-b.d-b.x, mar=b.rev? luc/b.rev*100:0;
     return `<tr><td><b>${v.name}</b><br><span style="color:var(--mut);font-size:12px">${v.plate}</span></td>
@@ -711,11 +740,14 @@ function renderReports(){
   const totalCusto = custo||1;
   document.getElementById("costRows").innerHTML = [
     ["Diesel da frota (4–5 km/l)", diesel],
+    ["Custo do km rodado (R$ 1,10/km)", kmC],
+    ["Despesas com alimentação", food],
+    ["Custo do motorista", mot],
     ["Pedágios e despesas extras", desp],
     ["Receita total (faturamento)", receita],
     ["Resultado líquido", lucro]
-  ].map(([k,v],i)=>`<tr><td>${k}</td><td class="num ${i===3?(v>=0?'pos':'neg'):''}">${money(v)}</td>
-      <td class="num">${i<2? (v/totalCusto*100).toFixed(1)+"%" : "—"}</td></tr>`).join("");
+  ].map(([k,v],i)=>`<tr><td>${k}</td><td class="num ${i===6?(v>=0?'pos':'neg'):''}">${money(v)}</td>
+      <td class="num">${i<5? (v/totalCusto*100).toFixed(1)+"%" : "—"}</td></tr>`).join("");
 }
 
 /* ================== EXPORTAÇÕES ================== */
@@ -723,11 +755,13 @@ function csvCell(v){ const s=String(v??""); return /[";\n]/.test(s)? '"'+s.repla
 function exportCSV(){
   const r = currentPeriod("r");
   const list = tripsIn(r);
-  const head = ["Veículo","Placa","Motorista","Saída","Categoria","Km inicial","Km final","Distância km","Receita","Diesel","Pedágios","Lucro"];
+  const head = ["Veículo","Placa","Motorista","Saída","Categoria","Km inicial","Km final","Distância km","Receita","Diesel","Custo km","Alimentação","Motorista","Pedágios","Lucro"];
   const body = list.map(t=>{
     const v = db.vehicles.find(x=>x.id===t.vehicleId)||{name:t.vehicleId,plate:""};
     return [v.name,v.plate,t.driver,new Date(t.out).toLocaleString("pt-BR"),MODE_LABEL[t.mode]||t.mode,
-      t.km0,t.km1,t.km1-t.km0,t.revenue.toFixed(2),t.dieselCost.toFixed(2),(t.toll||0).toFixed(2),t.profit.toFixed(2)];
+      t.km0,t.km1,t.km1-t.km0,t.revenue.toFixed(2),t.dieselCost.toFixed(2),
+      (t.kmCost||0).toFixed(2),(t.food||0).toFixed(2),(t.motCost||0).toFixed(2),
+      (t.toll||0).toFixed(2),t.profit.toFixed(2)];
   });
   const csv = "\uFEFF"+[head,...body].map(row=>row.map(csvCell).join(";")).join("\r\n");
   const a = document.createElement("a");
