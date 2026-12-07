@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FANTURISMO | Aluguel de ônibus e fretamento em SP e todo o Brasil</title>
+<title>FANTUR | Aluguel de ônibus e fretamento em SP e todo o Brasil</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--bg:#f4f6fa;--ink:#0b1220;--mut:#5b6679;--line:#e1e6ef;--card:#fff;--dark:#05070d;--b:#1e90ff;--b2:#0a6bd6;--hi:#35b6ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -64,10 +64,13 @@ section{padding:80px 0}
 .sb{color:var(--mut);max-width:580px;margin-bottom:38px}
 /* DESTINOS */
 .ds{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.d{position:relative;height:270px;border-radius:18px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:.3s;cursor:pointer}
-.d::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#000000cc)}
+.d{position:relative;height:270px;border-radius:18px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:.3s;cursor:pointer;background:#12203a}
+.d::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 30%,#000000cc)}
+.d img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:.4s}
+.d:hover img{transform:scale(1.06)}
 .d:hover{transform:translateY(-6px);box-shadow:0 18px 40px #0b122040}
-.d *{position:relative}
+.d small,.d b,.d i{position:relative;z-index:2}
+.cred{font-size:11px;color:#8a94a8;margin-top:16px;line-height:1.6;max-width:900px}
 .d small{font-size:12px;opacity:.85}
 .d b{font-size:20px;line-height:1.2}
 .d i{font-style:normal;font-size:13px;margin-top:6px;color:var(--hi);font-weight:600}
@@ -136,8 +139,8 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 </head>
 <body>
 <header><div class="w">
-<a href="#top" class="logo"><b>FANTURISMO</b><small>FRETAMENTO · SP</small></a>
-<nav><a href="#destinos">Destinos</a><a href="#frota">Frota</a><a href="#historia">História</a><a href="#vantagens">Conforto</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></nav>
+<a href="#top" class="logo"><b>FANTUR</b><small>FRETAMENTO · SP</small></a>
+<nav><a href="#destinos">Destinos</a><a href="#historia">História</a><a href="#vantagens">Conforto</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></nav>
 <a class="tel" href="https://wa.me/5511983721501" target="_blank" rel="noopener">📞 (11) 98372-1501</a>
 <a class="bt o" href="/admin/">🔒 Área administrativa</a>
 <a class="bt" href="#orcamento">Pedir orçamento ↗</a>
@@ -147,7 +150,7 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 <div class="hero"><div class="w">
 <h1>Aluguel de ônibus e vans para <em>excursões e viagens</em> em todo o Brasil</h1>
 <p>Informe origem, destino e data e receba um orçamento rápido. <b>Frota moderna, motoristas experientes</b> e atendimento em São Paulo e fora dele.</p>
-<div class="ck"><span>Orçamento sem compromisso</span><span>Resposta em minutos</span><span>Pix, cartão e boleto</span><span>Desde 2010</span></div>
+<div class="ck"><span>Orçamento sem compromisso</span><span>Resposta em minutos</span><span>Pix, cartão e boleto</span><span>Há 10 anos na estrada</span></div>
 </div></div>
 
 <div class="sx" id="orcamento"><div class="w"><form class="box" id="f">
@@ -167,27 +170,20 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 <h2 class="tt">Destinos <em>mais procurados</em></h2>
 <p class="sb">Viagens saindo de São Paulo e região para todo o país. Valores sob consulta.</p>
 <div class="ds">
-<a class="d" href="#orcamento" style="background:linear-gradient(135deg,#6a4a1c,#d9a24a)"><small>São Paulo</small><b>Aparecida do Norte</b><i>Turismo religioso →</i></a>
-<a class="d" href="#orcamento" style="background:linear-gradient(135deg,#0a4f7a,#35c1e8)"><small>Litoral</small><b>Santos, Guarujá e Ubatuba</b><i>Praia e lazer →</i></a>
-<a class="d" href="#orcamento" style="background:linear-gradient(135deg,#6a1030,#ee5f8e)"><small>Santa Catarina</small><b>Beto Carrero World</b><i>Parque temático →</i></a>
-<a class="d" href="#orcamento" style="background:linear-gradient(135deg,#2a2a6e,#8f8cff)"><small>Rio Grande do Sul</small><b>Gramado e Canela</b><i>Serra gaúcha →</i></a>
-<a class="d" href="#orcamento" style="background:linear-gradient(135deg,#0d5a3a,#47d19a)"><small>Rio de Janeiro</small><b>Rio de Janeiro e Paraty</b><i>Cultura e praia →</i></a>
-<a class="d" href="#orcamento" style="background:linear-gradient(135deg,#1c3b2a,#7bb25a)"><small>São Paulo</small><b>Campos do Jordão</b><i>Serra e gastronomia →</i></a>
-<a class="d" href="#orcamento" style="background:linear-gradient(135deg,#5a2a0a,#f08a3a)"><small>Todo o Brasil</small><b>Jogos, shows e eventos</b><i>Ida e volta →</i></a>
-<a class="d" href="#orcamento" style="background:linear-gradient(135deg,#111a2e,#3b5a8f)"><small>Sob medida</small><b>Seu roteiro personalizado</b><i>Fale com a gente →</i></a>
-</div></div></section>
-
-<section id="frota" style="padding-top:20px"><div class="w">
-<h2 class="tt">Nossa <em>frota</em></h2>
-<p class="sb">Veículos revisados, limpos e prontos para o seu grupo.</p>
-<div class="fr">
-<div class="fc"><div class="im"><svg viewBox="0 0 240 100" fill="none" stroke="#cfe3ff" stroke-width="3"><path d="M14 74V34q0-16 16-16h150q18 0 34 22l12 16q4 6 4 18z"/><path d="M26 30h150q12 0 22 16H26zM70 30v16M115 30v16M158 30v16M14 60h212" stroke="#35b6ff"/><circle cx="62" cy="76" r="14" fill="#0b1a33"/><circle cx="184" cy="76" r="14" fill="#0b1a33"/></svg></div><div class="t"><h3>Ônibus Executivo</h3><p>Até 46 passageiros</p><ul><li>Ar-condicionado e Wi-Fi</li><li>Poltronas reclináveis</li><li>Banheiro a bordo</li></ul><a class="bt o" href="#orcamento">Cotar este ônibus</a></div></div>
-<div class="fc"><div class="im"><svg viewBox="0 0 240 100" fill="none" stroke="#cfe3ff" stroke-width="3"><path d="M30 74V32q0-14 14-14h130q16 0 28 22l8 16q4 6 4 18z"/><path d="M40 30h134q10 0 18 16H40zM88 30v16M134 30v16M30 60h180" stroke="#35b6ff"/><circle cx="70" cy="76" r="13" fill="#0b1a33"/><circle cx="174" cy="76" r="13" fill="#0b1a33"/></svg></div><div class="t"><h3>Micro-ônibus</h3><p>Até 28 passageiros</p><ul><li>Ar-condicionado</li><li>Som ambiente</li><li>Ótimo custo-benefício</li></ul><a class="bt o" href="#orcamento">Cotar este micro</a></div></div>
-<div class="fc"><div class="im"><svg viewBox="0 0 240 100" fill="none" stroke="#cfe3ff" stroke-width="3"><path d="M40 74V40q0-16 16-16h80q16 0 28 18l20 14q12 4 12 18z"/><path d="M100 28v24h76M40 60h160" stroke="#35b6ff"/><circle cx="76" cy="76" r="12" fill="#0b1a33"/><circle cx="160" cy="76" r="12" fill="#0b1a33"/></svg></div><div class="t"><h3>Van Executiva</h3><p>Até 16 passageiros</p><ul><li>Ar-condicionado e USB</li><li>Ideal para traslados</li><li>Motorista dedicado</li></ul><a class="bt o" href="#orcamento">Cotar esta van</a></div></div>
-</div></div></section>
+<a class="d" href="#orcamento"><img src="img/destinos/aparecida.jpg" alt="Santuário Nacional de Aparecida do Norte" width="800" height="533" loading="lazy"><small>São Paulo</small><b>Aparecida do Norte</b><i>Turismo religioso →</i></a>
+<a class="d" href="#orcamento"><img src="img/destinos/litoral.jpg" alt="Praia do Gonzaga, em Santos" width="800" height="533" loading="lazy"><small>Litoral</small><b>Santos, Guarujá e Ubatuba</b><i>Praia e lazer →</i></a>
+<a class="d" href="#orcamento"><img src="img/destinos/beto.jpg" alt="Entrada do Beto Carrero World, em Penha" width="800" height="700" loading="lazy"><small>Santa Catarina</small><b>Beto Carrero World</b><i>Parque temático →</i></a>
+<a class="d" href="#orcamento"><img src="img/destinos/gramado.jpg" alt="Lago Negro, em Gramado" width="800" height="600" loading="lazy"><small>Rio Grande do Sul</small><b>Gramado e Canela</b><i>Serra gaúcha →</i></a>
+<a class="d" href="#orcamento"><img src="img/destinos/rio.jpg" alt="Cristo Redentor, no Rio de Janeiro" width="800" height="450" loading="lazy"><small>Rio de Janeiro</small><b>Rio de Janeiro e Paraty</b><i>Cultura e praia →</i></a>
+<a class="d" href="#orcamento"><img src="img/destinos/jordao.jpg" alt="Vila Capivari, em Campos do Jordão" width="800" height="600" loading="lazy"><small>São Paulo</small><b>Campos do Jordão</b><i>Serra e gastronomia →</i></a>
+<a class="d" href="#orcamento"><img src="img/destinos/eventos.jpg" alt="Público em um show" width="800" height="448" loading="lazy"><small>Todo o Brasil</small><b>Jogos, shows e eventos</b><i>Ida e volta →</i></a>
+<a class="d" href="#orcamento"><img src="img/destinos/estrada.jpg" alt="Rodovia dos Bandeirantes ao amanhecer" width="800" height="533" loading="lazy"><small>Sob medida</small><b>Seu roteiro personalizado</b><i>Fale com a gente →</i></a>
+</div>
+<p class="cred">Fotos dos destinos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> — Santuário Nacional de Aparecida (Eltonlima1985, CC BY-SA 4.0) · Praia do Gonzaga, Santos (Rafael Rodrigues, CC BY-SA 3.0) · Beto Carrero World (Leandro Kibisz, CC BY-SA 2.5) · Lago Negro, Gramado (Eugenio Hansen, CC BY-SA 4.0) · Cristo Redentor (Cleber Vallin, CC BY-SA 4.0) · Vila Capivari, Campos do Jordão (Majtec, CC BY-SA 4.0) · Público em show (US Army, domínio público) · Rodovia dos Bandeirantes (Mateus Tomé, CC BY-SA 3.0).</p>
+</div></section>
 
 <section id="vantagens" class="dk"><div class="w">
-<h2 class="tt">Por que viajar com a <em>FANTURISMO</em></h2>
+<h2 class="tt">Por que viajar com a <em>FANTUR</em></h2>
 <p class="sb">Compromisso com segurança, pontualidade e conforto em cada quilômetro.</p>
 <div class="bn">
 <div><span>01</span><h3>Segurança</h3><p>Manutenção em dia, seguro e motoristas habilitados e treinados.</p></div>
@@ -252,16 +248,16 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 
 <footer><div class="w">
 <div class="fg">
-<div><div class="logo" style="margin-bottom:12px"><b>FANTURISMO</b><small>FRETAMENTO · SP</small></div>Com 10 anos de experiência na Zona Leste, Guarulhos e região, a Fan Turismo é especialista em fretamento eventual com micro-ônibus de 30 lugares com ar-condicionado. Unimos pontualidade, conforto e segurança para transfers, cicloviagens, passeios escolares, turismo religioso, eventos corporativos e shows.</div>
-<div><h4>Navegue</h4><a href="#destinos">Destinos</a><a href="#frota">Frota</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></div>
+<div><div class="logo" style="margin-bottom:12px"><b>FANTUR</b><small>FRETAMENTO · SP</small></div>Com 10 anos de experiência na Zona Leste, Guarulhos e região, a Fan Turismo é especialista em fretamento eventual com micro-ônibus de 30 lugares com ar-condicionado. Unimos pontualidade, conforto e segurança para transfers, cicloviagens, passeios escolares, turismo religioso, eventos corporativos e shows.</div>
+<div><h4>Navegue</h4><a href="#destinos">Destinos</a><a href="#historia">História</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></div>
 <div><h4>Serviços</h4><a href="#orcamento">Excursões</a><a href="#orcamento">Corporativo</a><a href="#orcamento">Eventos</a><a href="#orcamento">Aeroportos</a></div>
 <div><h4>Contato</h4>📞 (11) 98372-1501<br>📞 (11) 97777-1497<br>contato@fanturismo.com.br<br>CNPJ 34.913.352/0001-50<br>São Paulo · SP<br>Todos os dias, 7h às 22h</div>
 </div>
-<div class="cp">© 2026 FANTURISMO · Desenvolvido por <b>JEFF CORP</b> · Direitos autorais reservados <a href="/admin/" style="float:right;color:#35b6ff;font-weight:600">Área administrativa 🔒</a></div>
+<div class="cp">© 2026 FANTUR · Desenvolvido por <b>JEFF CORP</b> · Direitos autorais reservados <a href="/admin/" style="float:right;color:#35b6ff;font-weight:600">Área administrativa 🔒</a></div>
 </div></footer>
 
-<a class="wa b2" href="https://wa.me/5511977771497?text=Ol%C3%A1!%20Vim%20pelo%20site%20FANTURISMO%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" title="WhatsApp (11) 97777-1497" aria-label="WhatsApp (11) 97777-1497"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-<a class="wa" href="https://wa.me/5511983721501?text=Ol%C3%A1!%20Vim%20pelo%20site%20FANTURISMO%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" title="WhatsApp (11) 98372-1501" aria-label="WhatsApp (11) 98372-1501"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa b2" href="https://wa.me/5511977771497?text=Ol%C3%A1!%20Vim%20pelo%20site%20FANTUR%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" title="WhatsApp (11) 97777-1497" aria-label="WhatsApp (11) 97777-1497"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa" href="https://wa.me/5511983721501?text=Ol%C3%A1!%20Vim%20pelo%20site%20FANTUR%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" title="WhatsApp (11) 98372-1501" aria-label="WhatsApp (11) 98372-1501"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
 </script>
