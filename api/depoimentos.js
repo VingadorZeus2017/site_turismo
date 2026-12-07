@@ -1,8 +1,11 @@
 /* API de depoimentos do site — Vercel Blob + senha de publicação */
 const TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
 const ADMIN = process.env.ADMIN_TOKEN;
+const STORE = String(process.env.BLOB_STORE_ID || "").replace(/^store_/, "").toLowerCase();
 const PATH = "site/depoimentos.json";
-const BLOB = "https://blob.vercel-storage.com/" + PATH;
+const PUT_URL = "https://blob.vercel-storage.com/" + PATH;
+const GET_URL = "https://" + STORE + ".private.blob.vercel-storage.com/" + PATH;
+const AUTH = { Authorization: "Bearer " + TOKEN, "x-vercel-blob-access": "private" };
 
 const DEFAULT = [
   { stars: 5, txt: "Viagem tranquila, ônibus impecável e motorista muito atencioso. Já fechamos a próxima excursão.", name: "Marcos S.", role: "Organizador de excursões" },
@@ -33,9 +36,9 @@ function cleanList(data) {
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
-    if (TOKEN) {
+    if (TOKEN && STORE) {
       try {
-        const r = await fetch(BLOB, { headers: { Authorization: "Bearer " + TOKEN } });
+        const r = await fetch(GET_URL, { headers: AUTH });
         if (r.ok) return send(res, 200, await r.json());
       } catch (e) { /* cai nos padrões */ }
     }
@@ -55,9 +58,12 @@ module.exports = async function handler(req, res) {
     if (!TOKEN) return send(res, 500, { error: "Banco não configurado na Vercel." });
 
     try {
-      const r = await fetch(BLOB, {
+      const r = await fetch(PUT_URL, {
         method: "PUT",
-        headers: { Authorization: "Bearer " + TOKEN, "Content-Type": "application/json" },
+        headers: Object.assign({}, AUTH, {
+          "Content-Type": "application/json",
+          "x-add-random-suffix": "0"
+        }),
         body: JSON.stringify(list)
       });
       if (!r.ok) return send(res, 502, { error: "Falha ao gravar no banco (" + r.status + ")." });
