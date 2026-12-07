@@ -140,6 +140,7 @@ tbody tr:hover{background:#f8fafd}
     <button data-v="viagens">🚌 Viagens</button>
     <button data-v="manutencao">🔧 Manutenção</button>
     <button data-v="relatorios">💰 Relatórios</button>
+    <button data-v="depoimentos">⭐ Depoimentos</button>
   </nav>
   <div class="hd-actions">
     <a class="bt o" href="/">🌐 Ver site</a>
@@ -336,6 +337,26 @@ tbody tr:hover{background:#f8fafd}
 
 </main>
 
+<!-- ===================== DEPOIMENTOS ===================== -->
+<section class="view" id="view-depoimentos">
+  <h1>Depoimentos do site</h1>
+  <p class="sub">Edite os textos da seção “Quem viaja recomenda” da página inicial. Publicar vale para todos os visitantes.</p>
+
+  <div class="toolbar no-print">
+    <label>Senha <input type="password" id="depPass" placeholder="Senha de publicação" autocomplete="off"></label>
+    <button class="bt o sm" id="depLoad">🔄 Carregar do site</button>
+    <button class="bt sm" id="depSave">💾 Publicar no site</button>
+    <span class="hint" id="depMsg" style="margin:0"></span>
+  </div>
+
+  <div id="depList"></div>
+
+  <div class="card no-print">
+    <button class="bt o sm" id="depAdd">＋ Adicionar depoimento</button>
+    <p class="hint" style="margin:12px 0 0">Máximo de 6 depoimentos. A senha é a mesma usada na publicação (guardada apenas neste navegador).</p>
+  </div>
+</section>
+
 <div id="toast"></div>
 
 <script>
@@ -468,7 +489,7 @@ function tripsIn(r){
 }
 
 /* ================== NAVEGAÇÃO ================== */
-const views = {dashboard:"view-dashboard", viagens:"view-viagens", manutencao:"view-manutencao", relatorios:"view-relatorios"};
+const views = {dashboard:"view-dashboard", viagens:"view-viagens", manutencao:"view-manutencao", relatorios:"view-relatorios", depoimentos:"view-depoimentos"};
 function go(v){
   document.querySelectorAll(".view").forEach(s=>s.classList.remove("on"));
   document.getElementById(views[v]).classList.add("on");
@@ -805,6 +826,7 @@ function renderAll(){
   if(which==="view-viagens") { fillVehicles(); renderTrips(); }
   if(which==="view-manutencao") renderFleet();
   if(which==="view-relatorios") renderReports();
+  if(which==="view-depoimentos" && typeof depLoad==="function" && !depLoaded) depLoad();
 }
 function initDefaults(){
   const now = new Date(), p=n=>String(n).padStart(2,"0");
@@ -821,6 +843,82 @@ function initDefaults(){
 initDefaults();
 fillVehicles();
 liveCalc();
+
+/* ================== DEPOIMENTOS (site público) ================== */
+let deps = [
+  {stars:5, txt:"Viagem tranquila, ônibus impecável e motorista muito atencioso. Já fechamos a próxima excursão.", name:"Marcos S.", role:"Organizador de excursões"},
+  {stars:5, txt:"Levamos 120 colaboradores ao evento da empresa e tudo saiu no horário. Recomendo!", name:"Patrícia L.", role:"RH corporativo"},
+  {stars:5, txt:"Formatura com dois ônibus: pontualidade e segurança do começo ao fim.", name:"Lucas M.", role:"Comissão de formatura"}
+];
+let depLoaded = false;
+const depEsc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderDep(){
+  document.getElementById("depList").innerHTML = deps.map((d,i)=>`
+  <div class="card">
+    <h2>Depoimento ${i+1}</h2>
+    <label style="font-size:12px;font-weight:600;color:var(--mut);display:block">Texto
+      <textarea data-k="txt" data-i="${i}" rows="3" placeholder="O que o cliente disse..." style="width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:10px;font:500 14px Poppins,sans-serif;color:var(--ink);resize:vertical;outline:0">${depEsc(d.txt)}</textarea>
+    </label>
+    <div class="toolbar" style="margin-top:12px;margin-bottom:0">
+      <label>Nome <input data-k="name" data-i="${i}" value="${depEsc(d.name)}" placeholder="Ex.: Marcos S."></label>
+      <label>Cargo <input data-k="role" data-i="${i}" value="${depEsc(d.role)}" placeholder="Ex.: Organizador de excursões"></label>
+      <label>Estrelas <select data-k="stars" data-i="${i}">${[5,4,3,2,1].map(n=>`<option value="${n}" ${(+d.stars||5)===n?"selected":""}>${"★".repeat(n)}</option>`).join("")}</select></label>
+      <div class="spacer"></div>
+      <button class="bt o sm" data-del="${i}">🗑 Excluir</button>
+    </div>
+  </div>`).join("");
+}
+document.getElementById("depList").addEventListener("input", e=>{
+  const el = e.target; if(!el.dataset || !el.dataset.k) return;
+  deps[+el.dataset.i][el.dataset.k] = el.value;
+});
+document.getElementById("depList").addEventListener("click", e=>{
+  const b = e.target.closest("[data-del]"); if(!b) return;
+  if(deps.length<=1) return toast("Mantenha ao menos 1 depoimento.");
+  deps.splice(+b.dataset.del,1); renderDep(); toast("Depoimento removido (publique para valer).");
+});
+document.getElementById("depAdd").onclick = ()=>{
+  if(deps.length>=6) return toast("Máximo de 6 depoimentos.");
+  deps.push({stars:5, txt:"", name:"", role:""}); renderDep();
+  const list = document.getElementById("depList"); list.lastElementChild.scrollIntoView({behavior:"smooth", block:"center"});
+};
+async function depLoad(){
+  try{
+    const r = await fetch("/api/depoimentos");
+    const j = await r.json();
+    if(Array.isArray(j) && j.length){ deps = j; depLoaded = true; renderDep(); toast("Depoimentos carregados do site."); }
+    else toast("Banco vazio — mantendo os padrões.");
+  }catch(e){ toast("Falha ao carregar: "+e.message); }
+}
+document.getElementById("depLoad").onclick = depLoad;
+document.getElementById("depSave").onclick = async ()=>{
+  const pass = document.getElementById("depPass").value;
+  if(!pass) return toast("Digite a senha de publicação.");
+  const clean = deps.map(d=>({
+    txt:String(d.txt||"").trim(), name:String(d.name||"").trim(),
+    role:String(d.role||"").trim(), stars:+d.stars||5
+  })).filter(d=>d.txt||d.name);
+  if(!clean.length) return toast("Nenhum depoimento para publicar.");
+  const btn = document.getElementById("depSave"); btn.disabled = true;
+  try{
+    const r = await fetch("/api/depoimentos",{
+      method:"PUT",
+      headers:{"Content-Type":"application/json","x-admin-token":pass},
+      body:JSON.stringify({data:clean})
+    });
+    const j = await r.json().catch(()=>({}));
+    if(r.ok){
+      deps = clean; renderDep(); depLoaded = true;
+      localStorage.setItem("dep_pass", pass);
+      document.getElementById("depMsg").textContent = "Publicado em "+new Date().toLocaleString("pt-BR");
+      toast("✅ Depoimentos publicados no site!");
+    } else toast("❌ "+(j.error||"Erro ao publicar"));
+  }catch(e){ toast("Falha de conexão: "+e.message); }
+  btn.disabled = false;
+};
+document.getElementById("depPass").value = localStorage.getItem("dep_pass")||"";
+renderDep();
+
 renderAll();
 </script>
 </body>
