@@ -16,11 +16,11 @@ a{color:inherit;text-decoration:none}
 .w{max-width:1180px;margin:auto;padding:0 24px}
 /* TOP BAR */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--dark);color:#fff;border-bottom:1px solid #1a2233}
-header .w{display:flex;align-items:center;gap:30px;height:68px}
+header .w{display:flex;align-items:center;gap:24px;min-height:68px;padding-top:6px;padding-bottom:6px}
 .logo{display:flex;flex-direction:column;line-height:1;margin-right:6px}
 .logo b{font:italic 800 28px Poppins,sans-serif;background:linear-gradient(90deg,var(--b),#e8f1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{font-size:8px;letter-spacing:6px;color:#b9c4d8;text-align:center;font-weight:600}
-nav{display:flex;gap:26px;font-weight:500;font-size:15px;flex:1}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-weight:500;font-size:15px;flex:1}
 nav a:hover{color:var(--hi)}
 .tel{font-size:14px;color:#dbe4f3;white-space:nowrap}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;font:600 14px Poppins,sans-serif;background:var(--b);color:#fff;border:0;cursor:pointer;transition:.2s;white-space:nowrap;flex-shrink:0;line-height:1.2}
@@ -48,12 +48,12 @@ h1 em{font-style:normal;color:var(--hi)}
 /* SEARCH */
 .sx{position:relative;z-index:5;margin-top:-100px}
 .box{background:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 24px 60px #0b122033;max-width:1000px;margin:auto}
-.rd{display:flex;gap:26px;margin-bottom:16px;font-weight:600;font-size:15px}
+.rd{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:16px;font-weight:600;font-size:15px}
 .rd label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .rd input{accent-color:var(--b);width:18px;height:18px}
 .fs{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr .8fr auto;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.fs label{display:flex;flex-direction:column;padding:10px 16px;border-right:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mut)}
-.fs input,.fs select{border:0;outline:0;font:500 15px Poppins,sans-serif;color:var(--ink);background:none;padding:2px 0;width:100%}
+.fs label{display:flex;flex-direction:column;padding:10px 16px;border-right:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mut);min-width:0}
+.fs input,.fs select{border:0;outline:0;font:500 15px Poppins,sans-serif;color:var(--ink);background:none;padding:2px 0;width:100%;min-width:0}
 .fs label:focus-within{background:#eef5ff}
 .fs button{border:0;margin:6px;padding:0 30px;border-radius:10px;background:var(--b);color:#fff;font:700 15px Poppins,sans-serif;cursor:pointer;min-height:48px}
 .fs button:hover{background:var(--b2)}
@@ -94,6 +94,16 @@ section{padding:80px 0}
 .ps div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
 .ps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--b);color:#fff;font-weight:700;margin-bottom:14px}
 .ps h3{font-size:17px}.ps p{color:var(--mut);font-size:14px}
+/* HISTORIA */
+.hs{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+.hs p{color:var(--mut);font-size:15px;margin-bottom:14px}
+.hs .im{border-radius:20px;overflow:hidden;box-shadow:0 18px 44px #0b122026;background:#0b1a33}
+.hs .im img{width:100%;height:auto;display:block}
+.hs .im figcaption{font-size:13px;color:var(--mut);padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+.hl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+.hl div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px 15px 44px;font-size:14px;color:var(--mut);position:relative}
+.hl div::before{content:"✓";position:absolute;left:17px;top:15px;color:var(--b);font-weight:700}
+.hl b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
 /* DEPO */
 .dp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .dp div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;font-size:15px}
@@ -119,14 +129,15 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 .wa:hover{background:#1eb457;transform:translateY(-3px) scale(1.05)}
 .wa.b2{bottom:calc(86px + env(safe-area-inset-bottom,0px));background:#128c7e}
 .wa.b2:hover{background:#0f7a6e}
-@media(max-width:960px){nav,.tel{display:none}header .w{justify-content:space-between;flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}.fs{grid-template-columns:1fr 1fr}.fs label{border-bottom:1px solid var(--line)}.fs button{grid-column:1/-1;margin:10px}.ds,.bn,.ps{grid-template-columns:1fr 1fr}.fr,.dp{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.ds,.bn,.ps,.fg{grid-template-columns:1fr}.hero{padding:60px 0 150px}.d{height:200px}.wa span{display:none}}
+@media(max-width:960px){nav,.tel{display:none}header .w{justify-content:space-between;flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}.fs{grid-template-columns:1fr 1fr}.fs label{border-bottom:1px solid var(--line)}.fs button{grid-column:1/-1;margin:10px}.ds,.bn,.ps,.hl{grid-template-columns:1fr 1fr}.fr,.dp,.hs{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fs{grid-template-columns:1fr}.fs label{border-right:0}.box{padding:20px 16px}.rd{gap:8px 18px;font-size:14px}}
+@media(max-width:560px){.ds,.bn,.ps,.fg,.hl{grid-template-columns:1fr}.hero{padding:60px 0 150px}.d{height:200px}.wa span{display:none}}
 </style>
 </head>
 <body>
 <header><div class="w">
 <a href="#top" class="logo"><b>FANTURISMO</b><small>FRETAMENTO · SP</small></a>
-<nav><a href="#destinos">Destinos</a><a href="#frota">Frota</a><a href="#vantagens">Conforto</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></nav>
+<nav><a href="#destinos">Destinos</a><a href="#frota">Frota</a><a href="#historia">História</a><a href="#vantagens">Conforto</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></nav>
 <a class="tel" href="https://wa.me/5511983721501" target="_blank" rel="noopener">📞 (11) 98372-1501</a>
 <a class="bt o" href="/admin/">🔒 Área administrativa</a>
 <a class="bt" href="#orcamento">Pedir orçamento ↗</a>
@@ -185,6 +196,27 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 <div><span>04</span><h3>Suporte 24h</h3><p>Equipe disponível durante toda a viagem, do embarque ao retorno.</p></div>
 </div></div></section>
 
+<section id="historia"><div class="w">
+<h2 class="tt">Nossa História: 10 Anos <em>Conectando Pessoas e Destinos</em></h2>
+<div class="hs">
+<div>
+<p>Há 10 anos, a Fan Turismo nasceu com um propósito claro: transformar o deslocamento em uma parte tranquila, segura e agradável de qualquer viagem ou compromisso. Com forte atuação na Zona Leste de São Paulo, Guarulhos e região, começamos com a paixão pela estrada e pelo bom atendimento, crescendo até nos consolidarmos como referência em fretamento eventual.</p>
+<p>Somos especialistas no transporte de grupos utilizando micro-ônibus modernos de 30 lugares equipados com ar-condicionado, garantindo o equilíbrio ideal entre agilidade no trânsito urbano e máximo conforto na estrada.</p>
+<p>Ao longo dessa década, entendemos que cada grupo tem uma necessidade única. Por isso, especializamo-nos em atender com excelência os mais diversos perfis de clientes:</p>
+</div>
+<figure class="im" style="margin:0"><img src="img/onibus-fan-turismo.jpg" alt="Micro-ônibus da frota Fan Turismo" width="1055" height="1400" loading="lazy"><figcaption>Frota Fan Turismo · conforto e segurança para o seu grupo</figcaption></figure>
+</div>
+<div class="hl">
+<div><b>Cicloviagens</b>Apoio completo para grupos de ciclistas, levando a equipe com conforto e garantindo o transporte seguro e cuidadoso das bicicletas até o ponto de partida ou retorno das trilhas e rotas.</div>
+<div><b>Excursões Escolares</b>Levando alunos e professores para momentos de aprendizado e lazer com total responsabilidade e monitoramento.</div>
+<div><b>Turismo Religioso</b>Acompanhando grupos de fé em romarias e retiros com o respeito e o conforto que esses momentos pedem.</div>
+<div><b>Corporativo e Transfers</b>Garantindo pontualidade rigorosa e discrição para executivos, equipes de trabalho, feiras e traslados em aeroportos (incluindo acesso rápido a Guarulhos).</div>
+<div><b>Shows e Grandes Eventos</b>Cuidando da ida e da volta para que a única preocupação dos passageiros seja aproveitar o espetáculo.</div>
+</div>
+<p class="sb" style="max-width:900px;margin-top:30px">Mais do que transportar pessoas, nós carregamos sonhos, negócios e experiências. Nossa trajetória é marcada pela renovação constante, manutenção rigorosa da frota e uma equipe de motoristas treinados para oferecer um atendimento próximo e humanizado.</p>
+<p class="sb" style="max-width:900px;margin-bottom:0">Na Fan Turismo, cada quilômetro rodado nos últimos 10 anos reforça o nosso compromisso: levar você ao seu destino com pontualidade, conforto e, acima de tudo, segurança.</p>
+</div></section>
+
 <section id="como"><div class="w">
 <h2 class="tt">Como <em>funciona</em></h2>
 <p class="sb">Contratar o fretamento é simples.</p>
@@ -220,7 +252,7 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 
 <footer><div class="w">
 <div class="fg">
-<div><div class="logo" style="margin-bottom:12px"><b>FANTURISMO</b><small>FRETAMENTO · SP</small></div>Fretamento de ônibus, micro-ônibus e vans em São Paulo e para todo o Brasil.</div>
+<div><div class="logo" style="margin-bottom:12px"><b>FANTURISMO</b><small>FRETAMENTO · SP</small></div>Com 10 anos de experiência na Zona Leste, Guarulhos e região, a Fan Turismo é especialista em fretamento eventual com micro-ônibus de 30 lugares com ar-condicionado. Unimos pontualidade, conforto e segurança para transfers, cicloviagens, passeios escolares, turismo religioso, eventos corporativos e shows.</div>
 <div><h4>Navegue</h4><a href="#destinos">Destinos</a><a href="#frota">Frota</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></div>
 <div><h4>Serviços</h4><a href="#orcamento">Excursões</a><a href="#orcamento">Corporativo</a><a href="#orcamento">Eventos</a><a href="#orcamento">Aeroportos</a></div>
 <div><h4>Contato</h4>📞 (11) 98372-1501<br>📞 (11) 97777-1497<br>contato@fanturismo.com.br<br>CNPJ 34.913.352/0001-50<br>São Paulo · SP<br>Todos os dias, 7h às 22h</div>
