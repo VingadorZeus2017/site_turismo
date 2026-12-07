@@ -4,7 +4,7 @@ const ADMIN = process.env.ADMIN_TOKEN;
 const STORE = String(process.env.BLOB_STORE_ID || "").replace(/^store_/, "").toLowerCase();
 const PATH = "site/depoimentos.json";
 const PUT_URL = "https://blob.vercel-storage.com/" + PATH;
-const GET_URL = "https://" + STORE + ".private.blob.vercel-storage.com/" + PATH;
+const GET_URL = "https://" + STORE + ".private.blob.vercel-storage.com/" + PATH + "?cache=0";
 const AUTH = { Authorization: "Bearer " + TOKEN, "x-vercel-blob-access": "private" };
 
 const DEFAULT = [
