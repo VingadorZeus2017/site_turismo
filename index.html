@@ -4,6 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FANTUR | Aluguel de ônibus e fretamento em SP e todo o Brasil</title>
+<meta name="description" content="Aluguel de ônibus e fretamento em SP e todo o Brasil. Micro-ônibus e ônibus para passeios corporativos, eventos, casamentos e viagens sob medida. Orçamento rápido.">
+<meta name="theme-color" content="#05070d">
+
+<!-- Compartilhamento (WhatsApp, Facebook, LinkedIn, Telegram...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FANTUR">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="FANTUR | Aluguel de ônibus e fretamento em SP e todo o Brasil">
+<meta property="og:description" content="Aluguel de ônibus e fretamento em SP e todo o Brasil. Micro-ônibus e ônibus para passeios corporativos, eventos, casamentos e viagens sob medida.">
+<meta property="og:url" content="https://fantur.com.br/">
+<meta property="og:image" content="https://fantur.com.br/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FANTUR - Aluguel de ônibus e fretamento">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FANTUR | Aluguel de ônibus e fretamento em SP e todo o Brasil">
+<meta name="twitter:description" content="Aluguel de ônibus e fretamento em SP e todo o Brasil. Orçamento rápido.">
+<meta name="twitter:image" content="https://fantur.com.br/og-image.jpg">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2305070d'/><text y='74' x='50' text-anchor='middle' font-family='Arial' font-size='62' font-weight='900' font-style='italic' fill='%231e90ff'>F</text></svg>">
+<link rel="canonical" href="https://fantur.com.br/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--bg:#f4f6fa;--ink:#0b1220;--mut:#5b6679;--line:#e1e6ef;--card:#fff;--dark:#05070d;--b:#1e90ff;--b2:#0a6bd6;--hi:#35b6ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -51,13 +74,19 @@ h1 em{font-style:normal;color:var(--hi)}
 .rd{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:16px;font-weight:600;font-size:15px}
 .rd label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .rd input{accent-color:var(--b);width:18px;height:18px}
-.fs{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr .8fr auto;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.fs label{display:flex;flex-direction:column;padding:10px 16px;border-right:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mut);min-width:0}
+.fs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fs label{display:flex;flex-direction:column;padding:10px 16px;background:#fff;font-size:12px;font-weight:600;color:var(--mut);min-width:0}
 .fs input,.fs select{border:0;outline:0;font:500 15px Poppins,sans-serif;color:var(--ink);background:none;padding:2px 0;width:100%;min-width:0}
 .fs label:focus-within{background:#eef5ff}
-.fs button{border:0;margin:6px;padding:0 30px;border-radius:10px;background:var(--b);color:#fff;font:700 15px Poppins,sans-serif;cursor:pointer;min-height:48px}
+.fs button{grid-column:span 3;border:0;margin:0;padding:0 24px;border-radius:0;background:var(--b);color:#fff;font:700 15px Poppins,sans-serif;cursor:pointer;min-height:52px}
 .fs button:hover{background:var(--b2)}
+.fs button:disabled{opacity:.75;cursor:wait}
+.fs label .ci{display:block;font-style:normal;font-size:11px;font-weight:500;color:var(--mut);min-height:15px;line-height:15px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs label .ci.ok{color:#126b3c}
+.fs label .ci.err{color:#b42318}
 #ok{display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:#e8f8ef;color:#126b3c;font-size:14px;font-weight:500}
+#ok.err{background:#fdecec;color:#b42318}
+#ok a{font-weight:700;text-decoration:underline;color:inherit}
 section{padding:80px 0}
 .tt{font-size:clamp(26px,3.6vw,38px);font-weight:700;line-height:1.2;letter-spacing:-.5px;margin-bottom:10px}
 .tt em{font-style:normal;color:var(--b)}
@@ -132,8 +161,8 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 .wa:hover{background:#1eb457;transform:translateY(-3px) scale(1.05)}
 .wa.b2{bottom:calc(86px + env(safe-area-inset-bottom,0px));background:#128c7e}
 .wa.b2:hover{background:#0f7a6e}
-@media(max-width:960px){nav,.tel{display:none}header .w{justify-content:space-between;flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}.fs{grid-template-columns:1fr 1fr}.fs label{border-bottom:1px solid var(--line)}.fs button{grid-column:1/-1;margin:10px}.ds,.bn,.ps,.hl{grid-template-columns:1fr 1fr}.fr,.dp,.hs{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.fs{grid-template-columns:1fr}.fs label{border-right:0}.box{padding:20px 16px}.rd{gap:8px 18px;font-size:14px}}
+@media(max-width:960px){nav,.tel{display:none}header .w{justify-content:space-between;flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}.fs{grid-template-columns:1fr 1fr}.fs button{grid-column:1/-1}.ds,.bn,.ps,.hl{grid-template-columns:1fr 1fr}.fr,.dp,.hs{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fs{grid-template-columns:1fr}.box{padding:20px 16px}.rd{gap:8px 18px;font-size:14px}}
 @media(max-width:560px){.ds,.bn,.ps,.fg,.hl{grid-template-columns:1fr}.hero{padding:60px 0 150px}.d{height:200px}.wa span{display:none}}
 </style>
 </head>
@@ -148,27 +177,37 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 
 <main id="top">
 <div class="hero"><div class="w">
-<h1>Aluguel de ônibus e vans para <em>excursões e viagens</em> em todo o Brasil</h1>
-<p>Informe origem, destino e data e receba um orçamento rápido. <b>Frota moderna, motoristas experientes</b> e atendimento em São Paulo e fora dele.</p>
-<div class="ck"><span>Orçamento sem compromisso</span><span>Resposta em minutos</span><span>Pix, cartão e boleto</span><span>Há 10 anos na estrada</span></div>
+<h1>Aluguel de ônibus e vans para <em>excursões, eventos e viagens</em> em todo o Brasil</h1>
+<p>Conte para onde você vai e, em minutos, recebe a proposta com o veículo ideal. <b>Frota moderna, motoristas experientes e preço fechado</b> — sem surpresa no fim da estrada.</p>
+<div class="ck"><span>Resposta em até 10 minutos</span><span>Orçamento grátis e sem compromisso</span><span>Pix, cartão e boleto</span><span>10 anos levando grupos</span></div>
 </div></div>
 
 <div class="sx" id="orcamento"><div class="w"><form class="box" id="f">
-<div class="rd"><label><input type="radio" name="t" checked>Somente ida</label><label><input type="radio" name="t">Ida e volta</label><label><input type="radio" name="t">Diária / Passeio</label></div>
+<h2 style="font-size:20px;letter-spacing:-.4px;margin-bottom:6px">Peça seu orçamento em <em style="font-style:normal;color:var(--b)">2 minutos</em></h2>
+<p style="color:var(--mut);font-size:14px;margin-bottom:18px">Quanto mais completo o pedido, mais exato o valor. Respondemos pelo WhatsApp e pelo e-mail.</p>
+<div class="rd"><label><input type="radio" name="t" value="Somente ida" checked>Somente ida</label><label><input type="radio" name="t" value="Ida e volta">Ida e volta</label><label><input type="radio" name="t" value="Diária / Passeio">Diária / Passeio</label></div>
 <div class="fs">
-<label>Origem<input placeholder="Cidade de saída" required></label>
-<label>Destino<input placeholder="Para onde vamos?" required></label>
-<label>Data da ida<input type="date" required></label>
-<label>Data da volta<input type="date"></label>
-<label>Passageiros<input type="number" min="1" max="60" value="30"></label>
-<button>Solicitar orçamento</button>
+<label>Origem<input id="oOrigem" placeholder="Cidade de saída" required></label>
+<label>Destino<input id="oDestino" placeholder="Para onde vamos?" required></label>
+<label>Data da ida<input id="oIda" type="date" required></label>
+<label>Data da volta<input id="oVolta" type="date"></label>
+<label>Passageiros<input id="oPax" type="number" min="1" max="60" value="30"></label>
+<label>Nome / Razão social<input id="oNome" placeholder="Seu nome ou da empresa" required autocomplete="name"></label>
+<label>CNPJ ou CPF<input id="oDoc" placeholder="00.000.000/0000-00" required inputmode="numeric" autocomplete="off"></label>
+<label>E-mail<input id="oEmail" type="email" placeholder="voce@email.com" required autocomplete="email"></label>
+<label>WhatsApp<input id="oTel" placeholder="(11) 99999-9999" required inputmode="tel" autocomplete="tel"></label>
+<label>CEP de embarque<input id="oCep" placeholder="00000-000" required inputmode="numeric" autocomplete="postal-code" maxlength="9"><i id="cepInfo" class="ci"></i></label>
+<label>Endereço<input id="oEnd" placeholder="Rua e número" autocomplete="address-line1"></label>
+<label>Bairro<input id="oBairro" placeholder="Bairro"></label>
+<label>Cidade / UF<input id="oCidade" placeholder="Cidade - UF"></label>
+<button id="oBtn">Solicitar orçamento</button>
 </div>
-<div id="ok">✅ Pedido recebido! Em um site real, nossa equipe retornaria pelo WhatsApp em poucos minutos. (Demonstração: nada foi enviado.)</div>
+<div id="ok"><span id="okTxt"></span> <a id="okWa" href="#" target="_blank" rel="noopener" style="display:none">Abrir WhatsApp →</a></div>
 </form></div></div>
 
 <section id="destinos"><div class="w">
 <h2 class="tt">Destinos <em>mais procurados</em></h2>
-<p class="sb">Viagens saindo de São Paulo e região para todo o país. Valores sob consulta.</p>
+<p class="sb">As rotas que mais saem de São Paulo e região. Se a sua não está aqui, montamos o roteiro do zero — é só pedir.</p>
 <div class="ds">
 <a class="d" href="#orcamento"><img src="img/destinos/aparecida.jpg" alt="Santuário Nacional de Aparecida do Norte" width="800" height="533" loading="lazy"><small>São Paulo</small><b>Aparecida do Norte</b><i>Turismo religioso →</i></a>
 <a class="d" href="#orcamento"><img src="img/destinos/litoral.jpg" alt="Praia do Gonzaga, em Santos" width="800" height="533" loading="lazy"><small>Litoral</small><b>Santos, Guarujá e Ubatuba</b><i>Praia e lazer →</i></a>
@@ -184,12 +223,12 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 
 <section id="vantagens" class="dk"><div class="w">
 <h2 class="tt">Por que viajar com a <em>FANTUR</em></h2>
-<p class="sb">Compromisso com segurança, pontualidade e conforto em cada quilômetro.</p>
+<p class="sb">Segurança, pontualidade e conforto — os três pilares que a gente não negocia em nenhuma viagem.</p>
 <div class="bn">
-<div><span>01</span><h3>Segurança</h3><p>Manutenção em dia, seguro e motoristas habilitados e treinados.</p></div>
-<div><span>02</span><h3>Pontualidade</h3><p>Saídas e retornos nos horários combinados com o seu grupo.</p></div>
-<div><span>03</span><h3>Conforto</h3><p>Poltronas amplas, climatização e veículos sempre higienizados.</p></div>
-<div><span>04</span><h3>Suporte 24h</h3><p>Equipe disponível durante toda a viagem, do embarque ao retorno.</p></div>
+<div><span>01</span><h3>Segurança</h3><p>Manutenção preventiva em dia, seguro da frota e motoristas habilitados e treinados.</p></div>
+<div><span>02</span><h3>Pontualidade</h3><p>Saída e retorno no horário combinado. Atraso é exceção, não regra.</p></div>
+<div><span>03</span><h3>Conforto</h3><p>Poltronas reclináveis, ar-condicionado e veículo higienizado antes de cada embarque.</p></div>
+<div><span>04</span><h3>Suporte 24h</h3><p>Um canal direto com a equipe durante toda a viagem, do embarque ao retorno.</p></div>
 </div></div></section>
 
 <section id="historia"><div class="w">
@@ -215,17 +254,17 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 
 <section id="como"><div class="w">
 <h2 class="tt">Como <em>funciona</em></h2>
-<p class="sb">Contratar o fretamento é simples.</p>
+<p class="sb">Quatro passos e a viagem está resolvida.</p>
 <div class="ps">
-<div><h3>Peça o orçamento</h3><p>Informe origem, destino, data e passageiros.</p></div>
-<div><h3>Receba a proposta</h3><p>Enviamos valores e o veículo ideal para o seu grupo.</p></div>
-<div><h3>Confirme a reserva</h3><p>Pague com Pix ou cartão e garanta a data.</p></div>
-<div><h3>Boa viagem</h3><p>Nossa equipe cuida de tudo até a volta.</p></div>
+<div><h3>1. Peça o orçamento</h3><p>Preencha rota, data e passageiros. Leva 2 minutos.</p></div>
+<div><h3>2. Receba a proposta</h3><p>Chega no seu WhatsApp o veículo ideal e o valor já fechado.</p></div>
+<div><h3>3. Confirme a reserva</h3><p>Pague com Pix, cartão ou boleto e garanta a data.</p></div>
+<div><h3>4. Boa viagem</h3><p>Motorista no local e no horário. Cuidamos de tudo até o retorno.</p></div>
 </div></div></section>
 
 <section style="padding-top:0"><div class="w">
 <h2 class="tt">Quem viaja <em>recomenda</em></h2>
-<p class="sb">Quem já viajou com a gente conta como foi.</p>
+<p class="sb">Nota 5 em segurança, pontualidade e atendimento — na visão de quem já embarcou.</p>
 <div class="dp" id="dp">
 <div><div class="st">★★★★★</div>“Viagem tranquila, ônibus impecável e motorista muito atencioso. Já fechamos a próxima excursão.”<b>Marcos S. <small>· Organizador de excursões</small></b></div>
 <div><div class="st">★★★★★</div>“Levamos 120 colaboradores ao evento da empresa e tudo saiu no horário. Recomendo!”<b>Patrícia L. <small>· RH corporativo</small></b></div>
@@ -234,14 +273,17 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 
 <section id="faq" style="padding-top:0"><div class="w">
 <h2 class="tt">Perguntas <em>frequentes</em></h2><div style="height:24px"></div>
-<details><summary>Como solicito um orçamento?</summary><p>Preencha o formulário no topo do site ou fale pelo WhatsApp. Respondemos em poucos minutos.</p></details>
-<details><summary>Vocês atendem viagens para outros estados?</summary><p>Sim. Atendemos São Paulo e todos os estados, com motoristas revezando em viagens longas.</p></details>
-<details><summary>Quais formas de pagamento?</summary><p>Pix, cartão de crédito e boleto, com condições para empresas e grupos.</p></details>
-<details><summary>Posso escolher o roteiro e as paradas?</summary><p>Claro. Montamos o roteiro, horários e pontos de embarque de acordo com o seu grupo.</p></details>
+<details open><summary>Em quanto tempo recebo o orçamento?</summary><p>Preencha o formulário no topo da página — leva 2 minutos. Nossa equipe responde pelo WhatsApp e pelo e-mail todos os dias, das 7h às 22h, normalmente em menos de 10 minutos.</p></details>
+<details><summary>Qual é a capacidade do ônibus?</summary><p>Nossa frota principal é de micro-ônibus com 30 lugares e ar-condicionado: o equilíbrio ideal entre agilidade no trânsito de São Paulo e conforto na estrada. Para grupos maiores, montamos a combinação certa.</p></details>
+<details><summary>Vocês atendem viagens para outros estados?</summary><p>Sim. Atendemos São Paulo e todos os estados do Brasil, com revezamento de motoristas nas viagens longas para que ninguém dirija cansado.</p></details>
+<details><summary>Quais formas de pagamento?</summary><p>Pix, cartão de crédito em até 12x e boleto, com condições especiais para empresas, escolas, paróquias e agências.</p></details>
+<details><summary>Posso escolher o roteiro e as paradas?</summary><p>Claro. Definimos junto com você o roteiro, os horários e os pontos de embarque e desembarque — inclusive paradas para café, almoço e banheiro.</p></details>
+<details><summary>E se eu precisar cancelar?</summary><p>Fale conosco o quanto antes. Aplicamos as condições combinadas no fechamento da reserva, sem letras miúdas.</p></details>
 </div></section>
 
 <section style="padding-top:0"><div class="w"><div class="cta">
 <h2>Pronto para organizar a viagem do seu grupo?</h2>
+<p style="color:#c6d2e4;margin:10px 0 22px;max-width:520px">Orçamento grátis, resposta rápida e o veículo certo para a sua rota.</p>
 <a class="bt" href="#orcamento" style="padding:16px 32px;font-size:16px">Pedir orçamento agora</a>
 </div></div></section>
 </main>
@@ -251,7 +293,7 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 <div><div class="logo" style="margin-bottom:12px"><b>FANTUR</b><small>FRETAMENTO · SP</small></div>Com 10 anos de experiência na Zona Leste, Guarulhos e região, a Fan Turismo é especialista em fretamento eventual com micro-ônibus de 30 lugares com ar-condicionado. Unimos pontualidade, conforto e segurança para transfers, cicloviagens, passeios escolares, turismo religioso, eventos corporativos e shows.</div>
 <div><h4>Navegue</h4><a href="#destinos">Destinos</a><a href="#historia">História</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></div>
 <div><h4>Serviços</h4><a href="#orcamento">Excursões</a><a href="#orcamento">Corporativo</a><a href="#orcamento">Eventos</a><a href="#orcamento">Aeroportos</a></div>
-<div><h4>Contato</h4>📞 (11) 98372-1501<br>📞 (11) 97777-1497<br>contato@fanturismo.com.br<br>CNPJ 34.913.352/0001-50<br>São Paulo · SP<br>Todos os dias, 7h às 22h</div>
+<div><h4>Contato</h4>📞 (11) 98372-1501<br>📞 (11) 97777-1497<br><a href="mailto:fanturismo@hotmail.com" style="display:inline">✉️ fanturismo@hotmail.com</a><br><a href="mailto:contato@fanturismo.com.br" style="display:inline">contato@fanturismo.com.br</a><br>CNPJ 34.913.352/0001-50<br>São Paulo · SP<br>Todos os dias, 7h às 22h</div>
 </div>
 <div class="cp">© 2026 FANTUR · Desenvolvido por <b>JEFF CORP</b> · Direitos autorais reservados <a href="/admin/" style="float:right;color:#35b6ff;font-weight:600">Área administrativa 🔒</a></div>
 </div></footer>
@@ -259,7 +301,225 @@ footer a{display:block;margin-bottom:7px}footer a:hover{color:var(--hi)}
 <a class="wa b2" href="https://wa.me/5511977771497?text=Ol%C3%A1!%20Vim%20pelo%20site%20FANTUR%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" title="WhatsApp (11) 97777-1497" aria-label="WhatsApp (11) 97777-1497"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <a class="wa" href="https://wa.me/5511983721501?text=Ol%C3%A1!%20Vim%20pelo%20site%20FANTUR%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" title="WhatsApp (11) 98372-1501" aria-label="WhatsApp (11) 98372-1501"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <script>
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
+/* ================= PEDIDO DE ORÇAMENTO → FIREBASE =================
+   O SDK do Firebase é carregado só no 1º envio, para não pesar a página. */
+(function(){
+  var form = document.getElementById('f');
+  var ok   = document.getElementById('ok');
+  var txt  = document.getElementById('okTxt');
+  var wa   = document.getElementById('okWa');
+  var btn  = document.getElementById('oBtn');
+  var db = null, loading = null;
+
+  var FB = {
+    apiKey: "AIzaSyA5I4FMznQ9rnjIa97MGGLQw97w5pUO7uA",
+    authDomain: "fantur-998f7.firebaseapp.com",
+    projectId: "fantur-998f7",
+    storageBucket: "fantur-998f7.firebasestorage.app",
+    messagingSenderId: "373045384247",
+    appId: "1:373045384247:web:e50b052e3c015cf2419bb2"
+  };
+  var SDK = [
+    "https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",
+    "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"
+  ];
+
+  function loadSdk(){
+    if (db) return Promise.resolve(db);
+    if (loading) return loading;
+    loading = new Promise(function(resolve, reject){
+      var i = 0;
+      (function next(){
+        if (i >= SDK.length) {
+          if (typeof firebase === "undefined") return reject(new Error("Firebase indisponível"));
+          firebase.initializeApp(FB);
+          db = firebase.firestore();
+          return resolve(db);
+        }
+        var s = document.createElement("script");
+        s.src = SDK[i++]; s.async = true;
+        s.onload = next;
+        s.onerror = function(){ reject(new Error("Falha ao carregar o Firebase")); };
+        document.head.appendChild(s);
+      })();
+    });
+    return loading;
+  }
+
+  function fail(msg){
+    ok.classList.add("err");
+    txt.textContent = msg;
+    wa.style.display = "none";
+    ok.style.display = "block";
+  }
+
+  /* CNPJ (14 dígitos) ou CPF (11 dígitos).
+     Só validamos a estrutura — o dígito verificador não é conferido de propósito,
+     para não barrar CNPJs do novo padrão (2026) nem CPFs legítimos. */
+  function isDoc(v){
+    var d = String(v == null ? "" : v).replace(/\D/g, "");
+    if (d.length === 11) return !/^(\d)\1{10}$/.test(d);
+    if (d.length === 14) return !/^(\d)\1{13}$/.test(d);
+    return false;
+  }
+
+  /* ---------- CEP: busca automática no ViaCEP ---------- */
+  var oCep = document.getElementById("oCep");
+  var oEnd = document.getElementById("oEnd");
+  var oBai = document.getElementById("oBairro");
+  var oCid = document.getElementById("oCidade");
+  var ci   = document.getElementById("cepInfo");
+  var cepLookup = null, cepState = "";   /* "" = vazio · "ok" · "manual" */
+
+  function cepInfo(msg, cls){
+    ci.textContent = msg || "";
+    ci.className = "ci" + (cls ? " " + cls : "");
+  }
+
+  function maskCep(v){
+    var d = String(v).replace(/\D/g, "").slice(0, 8);
+    return d.length > 5 ? d.slice(0,5) + "-" + d.slice(5) : d;
+  }
+
+  oCep.addEventListener("input", function(){
+    var pos = oCep.selectionStart === oCep.value.length;
+    oCep.value = maskCep(oCep.value);
+    if (pos) { try { oCep.setSelectionRange(oCep.value.length, oCep.value.length); } catch(e){} }
+
+    var digits = oCep.value.replace(/\D/g, "");
+    if (digits.length < 8) { cepState = ""; cepInfo(""); return; }
+    lookupCep(digits);
+  });
+
+  function lookupCep(digits){
+    if (cepLookup === digits) return;
+    cepLookup = digits;
+    cepInfo("Buscando endereço…");
+
+    fetch("https://viacep.com.br/ws/" + digits + "/json/")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (cepLookup !== digits) return;
+        if (d.erro) {
+          cepState = "manual";
+          cepInfo("CEP não encontrado — digite o endereço.", "err");
+          oEnd.focus();
+          return;
+        }
+        if (d.logradouro) oEnd.value = d.logradouro;
+        if (d.bairro)     oBai.value = d.bairro;
+        oCid.value = (d.localidade || "") + (d.uf ? " - " + d.uf : "");
+        cepState = "ok";
+        cepInfo("✓ " + (d.localidade || "") + (d.uf ? " - " + d.uf : "") + (d.logradouro ? " · " + d.logradouro : ""), "ok");
+      })
+      .catch(function(){
+        if (cepLookup !== digits) return;
+        cepState = "manual";
+        cepInfo("Sem conexão — digite o endereço na mão.", "err");
+      });
+  }
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    ok.classList.remove("err");
+    wa.style.display = "none";
+
+    var tipo    = (form.querySelector('input[name="t"]:checked') || {}).value || "Somente ida";
+    var origem  = document.getElementById("oOrigem").value.trim().slice(0,80);
+    var destino = document.getElementById("oDestino").value.trim().slice(0,80);
+    var ida     = document.getElementById("oIda").value;
+    var volta   = document.getElementById("oVolta").value;
+    var pax     = parseInt(document.getElementById("oPax").value, 10);
+    if (!pax || pax < 1) pax = 1;
+    if (pax > 60) pax = 60;
+
+    /* dados de contato do cliente */
+    var nome  = document.getElementById("oNome").value.trim().slice(0,80);
+    var doc   = document.getElementById("oDoc").value.replace(/[^\d./-]/g,"").slice(0,20);
+    var email = document.getElementById("oEmail").value.trim().slice(0,100);
+    var tel   = document.getElementById("oTel").value.replace(/\D/g,"").slice(0,14);
+
+    /* endereço de embarque (CEP preenche sozinho) */
+    var cep    = oCep.value.replace(/\D/g, "");
+    var end    = oEnd.value.trim().slice(0,120);
+    var bairro = oBai.value.trim().slice(0,60);
+    var cidade = oCid.value.trim().slice(0,60);
+
+    if (!origem || !destino || !ida) return fail("Preencha origem, destino e a data da ida.");
+    if (volta && volta < ida) return fail("A data da volta não pode ser antes da ida.");
+    if (!nome) return fail("Informe seu nome ou o nome da empresa.");
+    if (!doc)  return fail("Informe o CNPJ ou o CPF para emitirmos o orçamento.");
+    if (!isDoc(doc)) return fail("CNPJ/CPF inválido. Confira os números e tente de novo.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("E-mail inválido. Confira o endereço informado.");
+    if (tel.length < 10) return fail("Informe o WhatsApp com DDD, ex.: (11) 99999-9999.");
+    if (cep.length !== 8) return fail("Informe o CEP de embarque com 8 dígitos, ex.: 03015-000.");
+
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = "Enviando…";
+
+    /* se o CEP ainda não foi consultado (ou o lookup falhou), tenta agora */
+    try {
+      if (cepState !== "ok") {
+        var d0 = await fetch("https://viacep.com.br/ws/" + cep + "/json/").then(function(r){ return r.json(); });
+        if (d0 && !d0.erro) {
+          if (!end && d0.logradouro) end = d0.logradouro;
+          if (!bairro && d0.bairro)  bairro = d0.bairro;
+          if (!cidade && d0.localidade)
+            cidade = d0.localidade + (d0.uf ? " - " + d0.uf : "");
+        }
+      }
+    } catch (x) { /* segue mesmo sem o CEP consultado */ }
+
+    try {
+      var d = await loadSdk();
+      await d.collection("pedidos").add({
+        tipo: tipo,
+        origem: origem,
+        destino: destino,
+        ida: ida,
+        volta: volta,
+        passageiros: pax,
+        nome: nome,
+        documento: doc,
+        email: email,
+        telefone: tel,
+        cep: cep,
+        endereco: end,
+        bairro: bairro,
+        cidade: cidade,
+        criadoEm: new Date().toISOString(),
+        status: "novo"
+      });
+
+      ok.classList.remove("err");
+      txt.textContent = "✅ Cadastro recebido! Nossa equipe entra em contato pelo WhatsApp e pelo e-mail em poucos minutos.";
+      var body = "Cliente: " + nome +
+                 "\nDoc: " + doc +
+                 "\nE-mail: " + email +
+                 "\nWhatsApp: " + tel +
+                 "\nEmbarque: " + (end || "—") + (bairro ? " · " + bairro : "") +
+                 (cidade ? "\n" + cidade : "") +
+                 (cep ? "\nCEP: " + cep.slice(0,5) + "-" + cep.slice(5) : "") +
+                 "\n\nTipo: " + tipo +
+                 "\nRota: " + origem + " → " + destino +
+                 "\nIda: " + ida + (volta ? "\nVolta: " + volta : "") +
+                 "\nPassageiros: " + pax;
+      wa.href = "https://wa.me/5511977771497?text=" +
+                encodeURIComponent("Olá! Vim pelo site FANTUR e quero um orçamento.\n\n" + body);
+      wa.style.display = "inline";
+      ok.style.display = "block";
+      form.reset();
+      document.getElementById("oPax").value = 30;
+      cepLookup = null; cepState = ""; cepInfo("");
+    } catch (err) {
+      fail("Não foi possível enviar agora (" + (err.message || "erro") + "). Fale conosco pelo WhatsApp.");
+    }
+
+    btn.disabled = false;
+    btn.textContent = label;
+  });
+})();
 /* Depoimentos editáveis no admin (banco Vercel) */
 fetch('/api/depoimentos').then(function(r){return r.ok?r.json():null}).then(function(list){
   if(!Array.isArray(list)||!list.length) return;

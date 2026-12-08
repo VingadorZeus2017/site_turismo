@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- PEDIDOS / ORÇAMENTOS ----
+    // O formulário público do site pode CRIAR apenas.
+    // Quem está logado no admin pode LER, EDITAR e EXCLUIR.
+    match /pedidos/{id} {
+      allow create: if request.resource.data.keys().hasOnly([
+                      'tipo','origem','destino','ida','volta','passageiros',
+                      'nome','documento','email','telefone',
+                      'cep','endereco','bairro','cidade',
+                      'criadoEm','status'
+                    ])
+                    && request.resource.data.tipo is string
+                    && request.resource.data.tipo.size() <= 40
+                    && request.resource.data.origem is string
+                    && request.resource.data.origem.size() > 0
+                    && request.resource.data.origem.size() <= 80
+                    && request.resource.data.destino is string
+                    && request.resource.data.destino.size() > 0
+                    && request.resource.data.destino.size() <= 80
+                    && request.resource.data.passageiros is int
+                    && request.resource.data.passageiros >= 1
+                    && request.resource.data.passageiros <= 60
+                    && request.resource.data.nome is string
+                    && request.resource.data.nome.size() > 0
+                    && request.resource.data.nome.size() <= 80
+                    && request.resource.data.documento is string
+                    && request.resource.data.documento.size() > 0
+                    && request.resource.data.documento.size() <= 20
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 0
+                    && request.resource.data.email.size() <= 100
+                    && request.resource.data.telefone is string
+                    && request.resource.data.telefone.size() >= 10
+                    && request.resource.data.telefone.size() <= 14
+                    && request.resource.data.cep is string
+                    && request.resource.data.cep.matches('[0-9]{8}')
+                    && request.resource.data.endereco is string
+                    && request.resource.data.endereco.size() <= 120
+                    && request.resource.data.bairro is string
+                    && request.resource.data.bairro.size() <= 60
+                    && request.resource.data.cidade is string
+                    && request.resource.data.cidade.size() <= 60
+                    && request.resource.data.criadoEm is string
+                    && request.resource.data.criadoEm.size() <= 40
+                    && request.resource.data.status is string
+                    && request.resource.data.status.size() <= 20;
+
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // ---- DEMAIS COLEÇÕES (depoimentos, frota, viagens...) ----
+    // Somente usuário logado.
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

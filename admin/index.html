@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FANTUR | Sistema de Gestão de Fretamento</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <style>
 :root{--bg:#f4f6fa;--ink:#0b1220;--mut:#5b6679;--line:#e1e6ef;--card:#fff;--dark:#05070d;--b:#1e90ff;--b2:#0a6bd6;--hi:#35b6ff;--ok:#12b76a;--warn:#f5a524;--bad:#ef4444;box-sizing:border-box}
 *{box-sizing:border-box;margin:0}
@@ -12,22 +15,25 @@ html{scroll-behavior:smooth}
 body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:14px}
 a{color:inherit;text-decoration:none}
 button,input,select{font-family:inherit}
-/* HEADER */
+/* HEADER — 2 linhas: logo + ações em cima, menu embaixo (nunca estoura) */
 header{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;border-bottom:1px solid #1a2233}
-header .w{max-width:1240px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:24px;height:64px}
-.logo{display:flex;flex-direction:column;line-height:1}
+header .w{max-width:1240px;margin:auto;padding:13px 20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.logo{display:flex;flex-direction:column;line-height:1;flex-shrink:0}
 .logo b{font:italic 800 24px Poppins,sans-serif;background:linear-gradient(90deg,var(--b),#e8f1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{font-size:7px;letter-spacing:5px;color:#b9c4d8;font-weight:600}
-nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
-nav button{background:none;border:0;color:#c9d4e8;font:600 13px Poppins,sans-serif;padding:9px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+nav{order:3;width:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:12px 0 12px;border-top:1px solid #1a2233;margin-top:2px}
+nav button{background:none;border:0;color:#c9d4e8;font:600 13px Poppins,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap}
 nav button:hover{background:#141d30;color:#fff}
 nav button.on{background:var(--b);color:#fff}
-.hd-actions{display:flex;gap:10px;align-items:center}
+.hd-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-left:auto}
 /* BUTTONS */
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:10px;font:600 13px Poppins,sans-serif;background:var(--b);color:#fff;border:0;cursor:pointer;transition:.2s;white-space:nowrap}
 .bt:hover{background:var(--b2)}
-.bt.o{background:none;border:1px solid #2b3b55;color:#c9d4e8}
-.bt.o:hover{background:#141d30}
+.bt.o{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.bt.o:hover{background:#eef5ff;border-color:var(--b)}
+/* dentro do cabeçalho escuro, o outline inverte */
+header .bt.o{background:none;border:1px solid #2b3b55;color:#c9d4e8}
+header .bt.o:hover{background:#141d30;border-color:#3b567a;color:#fff}
 .bt.g{background:var(--ok)}
 .bt.g:hover{background:#0e9b5c}
 .bt.sm{padding:7px 12px;font-size:12px;border-radius:8px}
@@ -69,6 +75,37 @@ tbody tr:hover{background:#f8fafd}
 .tag.ok{background:#e8f8ef;color:#126b3c}
 .tag.warn{background:#fff7e6;color:#b45309}
 .tag.bad{background:#fdecec;color:#b91c1c}
+.tag.new{background:#eef5ff;color:#0a4fa8}
+
+/* ============ DASHBOARD: leitura em 1 olhar ============ */
+.hi{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:16px;padding:16px 20px;margin-bottom:18px}
+.hi.hot{border-left-color:var(--warn);background:linear-gradient(90deg,#fffaf0,var(--card) 70%)}
+.hiN{font:800 34px/1 Poppins,sans-serif;color:var(--ok);letter-spacing:-1.5px;min-width:44px;text-align:center}
+.hi.hot .hiN{color:var(--warn)}
+.hiTxt{flex:1;min-width:190px}
+.hiTxt b{display:block;font-size:15px;letter-spacing:-.2px}
+.hiTxt p{margin:3px 0 0;color:var(--mut);font-size:13px}
+
+.qa{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.qaT{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-right:3px}
+.qa button{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font:600 13px Poppins,sans-serif;color:var(--ink);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+.qa button:hover{border-color:var(--b);background:#eef5ff;transform:translateY(-1px)}
+
+.bdg{display:none;min-width:19px;height:19px;line-height:19px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font:700 11px/19px Poppins,sans-serif;font-style:normal;text-align:center}
+.bdg.on{display:inline-block}
+.bdg.pulse{animation:pulse 1.7s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+.cardH{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.cardH h2{margin-bottom:4px}
+.cardH .hint{margin-bottom:0}
+
+.plist{display:grid;gap:10px}
+.pitem{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.pitem .pi{min-width:170px;flex:1}
+.pitem .pn{display:block;font:700 14px Poppins,sans-serif}
+.pitem .pr{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.pitem .pa{display:flex;gap:7px;margin-left:auto}
 /* FORM */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .grid .full{grid-column:1/-1}
@@ -116,9 +153,36 @@ tbody tr:hover{background:#f8fafd}
 /* TOAST */
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#0b1220;color:#fff;padding:13px 22px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 12px 34px #0005;opacity:0;transition:.3s;z-index:99}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* LOGIN */
+#loginMask{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(900px 500px at 80% 20%,#1e90ff33,transparent 65%),linear-gradient(160deg,#03050a 0%,#07101f 55%,#1a2a44 100%)}
+#loginMask.off{display:none}
+.loginBox{background:#fff;border-radius:22px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 34px 80px #0008}
+.loginBox .logo{display:flex;flex-direction:column;line-height:1;margin-bottom:22px}
+.loginBox .logo b{font:italic 800 30px Poppins,sans-serif;background:linear-gradient(90deg,var(--b),#0a2a55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loginBox .logo small{font-size:8px;letter-spacing:6px;color:#8ea0bd;font-weight:600}
+.loginBox h2{font-size:20px;letter-spacing:-.4px;margin-bottom:4px}
+.loginBox p.sub{color:var(--mut);font-size:13px;margin-bottom:20px}
+.loginBox label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:14px}
+.loginBox input{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:500 15px Poppins,sans-serif;color:var(--ink);outline:0;background:#fff}
+.loginBox input:focus{border-color:var(--b);box-shadow:0 0 0 3px #1e90ff22}
+#lgErr{display:none;background:#fdecec;color:#b42318;border:1px solid #f7c9c9;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:500;margin-bottom:14px}
+.loginBox .bt{width:100%;padding:13px;font-size:15px}
+.loginBox .hint{color:var(--mut);font-size:12px;text-align:center;margin-top:14px}
+.who{font-size:12px;color:#9fb0c9;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ÍCONES DE CONTATO DO CLIENTE */
+.ico{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;padding:0;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:14px;line-height:1;color:var(--ink);cursor:pointer;text-decoration:none;transition:.15s;vertical-align:middle}
+.ico:hover{background:#eef5ff;border-color:var(--b)}
+.ico.g{background:var(--ok);border-color:var(--ok);color:#fff}
+.ico.g:hover{background:#0e9b5c;border-color:#0e9b5c}
+.ico.r{color:#b42318;border-color:#f3d1d1}
+.ico.r:hover{background:#fdecec;border-color:#e88}
+.cli b{display:block;font-size:13px;line-height:1.3}
+.cli small{display:block;color:var(--mut);font-size:11.5px;line-height:1.5;word-break:break-all}
+.cli small a{color:var(--b2);text-decoration:none}
+.cli small a:hover{text-decoration:underline}
 /* RESPONSIVE */
 @media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr 1fr}.fleet{grid-template-columns:1fr}}
-@media(max-width:700px){header .w{height:auto;padding:12px 16px;flex-wrap:wrap;gap:10px}nav{order:3;width:100%}.hd-actions{margin-left:auto}.kpis,.grid,.calc{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 90px;font-size:12px}main{padding:18px 14px 70px}table{display:block;overflow-x:auto;white-space:nowrap}}
+@media(max-width:700px){header .w{padding:12px 14px 0;gap:10px}.hd-actions{width:100%;justify-content:flex-start}.who{max-width:100%}.kpis,.grid,.calc{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 90px;font-size:12px}main{padding:18px 14px 70px}table{display:block;overflow-x:auto;white-space:nowrap}.hi{gap:12px}.hiN{font-size:26px}.qa{gap:7px}.qa button{padding:8px 13px;font-size:12.5px}.pitem .pa{margin-left:0}}
 /* PRINT (PDF) */
 @media print{
   body{background:#fff}
@@ -141,8 +205,11 @@ tbody tr:hover{background:#f8fafd}
     <button data-v="manutencao">🔧 Manutenção</button>
     <button data-v="relatorios">💰 Relatórios</button>
     <button data-v="depoimentos">⭐ Depoimentos</button>
+    <button data-v="pedidos">📩 Pedidos <i class="bdg" id="navBdg">0</i></button>
   </nav>
   <div class="hd-actions">
+    <span class="who" id="hdWho"></span>
+    <button class="bt o" id="btnSair">🚪 Sair</button>
     <a class="bt o" href="/">🌐 Ver site</a>
     <button class="bt o" id="btnNova">＋ Nova Viagem</button>
     <button class="bt" id="btnPdf">⬇ Exportar PDF</button>
@@ -153,8 +220,28 @@ tbody tr:hover{background:#f8fafd}
 
 <!-- ===================== DASHBOARD ===================== -->
 <section class="view on" id="view-dashboard">
-  <h1>Dashboard</h1>
-  <p class="sub">Visão geral da operação: lucro, custo por quilômetro e alertas da frota.</p>
+  <h1>Olá! Aqui está o resumo de hoje</h1>
+  <p class="sub">Pedidos novos, dinheiro da operação e saúde da frota — tudo em um lugar só.</p>
+
+  <!-- barra de destaque: é aqui que você olha primeiro -->
+  <div class="hi" id="dashHi">
+    <span class="hiN" id="hiN">0</span>
+    <div class="hiTxt">
+      <b id="hiT">Carregando pedidos…</b>
+      <p id="hiS">Sincronizando com o site.</p>
+    </div>
+    <button class="bt sm" data-go="pedidos">📩 Ver pedidos</button>
+  </div>
+
+  <!-- atalhos: onde você clica sem pensar -->
+  <div class="qa no-print">
+    <span class="qaT">Ações rápidas</span>
+    <button data-go="viagens">➕ Nova viagem</button>
+    <button data-go="manutencao">🚍 Cadastrar veículo</button>
+    <button data-go="pedidos">📩 Pedidos <i class="bdg" id="qaBdg">0</i></button>
+    <button data-go="relatorios">📊 Relatórios</button>
+    <button data-go="depoimentos">⭐ Depoimentos</button>
+  </div>
 
   <div class="toolbar no-print">
     <label>Período
@@ -174,6 +261,18 @@ tbody tr:hover{background:#f8fafd}
     <div class="kpi"><span>Custo por km da frota</span><b id="kCustoKm">R$ 0,00</b><small id="kCustoKmSub">—</small></div>
     <div class="kpi"><span>Receita do período</span><b id="kReceita">R$ 0,00</b><small id="kReceitaSub">—</small></div>
     <div class="kpi y"><span>Alertas de manutenção</span><b id="kAlertas">0</b><small id="kAlertasSub">—</small></div>
+  </div>
+
+  <!-- pedidos mais recentes -->
+  <div class="card no-print">
+    <div class="cardH">
+      <div>
+        <h2>📩 Últimos pedidos de orçamento</h2>
+        <p class="hint">Chegam do site em tempo real. Responda direto pelo WhatsApp.</p>
+      </div>
+      <button class="bt o sm" data-go="pedidos">Ver todos →</button>
+    </div>
+    <div id="homePedidos"></div>
   </div>
 
   <div class="card">
@@ -335,8 +434,6 @@ tbody tr:hover{background:#f8fafd}
   <p class="sub" style="font-size:12px">Relatório gerado em <span id="genAt">—</span> · Sistema de Gestão de Fretamento FANTUR<br>Desenvolvido por <b>JEFF CORP</b> · Direitos autorais reservados</p>
 </section>
 
-</main>
-
 <!-- ===================== DEPOIMENTOS ===================== -->
 <section class="view" id="view-depoimentos">
   <h1>Depoimentos do site</h1>
@@ -357,7 +454,76 @@ tbody tr:hover{background:#f8fafd}
   </div>
 </section>
 
+<!-- ===================== PEDIDOS / ORÇAMENTOS ===================== -->
+<section class="view" id="view-pedidos">
+  <h1>Pedidos de orçamento</h1>
+  <p class="sub">Solicitações enviadas pelo site. Mude o status e fale com o cliente pelo WhatsApp.</p>
+
+  <div class="kpis no-print">
+    <div class="kpi"><span>Total</span><b id="pTotal">0</b><small>todos os pedidos</small></div>
+    <div class="kpi y"><span>Novos</span><b id="pNovos">0</b><small>aguardando contato</small></div>
+    <div class="kpi"><span>Em atendimento</span><b id="pAndamento">0</b><small>em conversa</small></div>
+    <div class="kpi g"><span>Fechados</span><b id="pFechados">0</b><small>convertidos ou descartados</small></div>
+  </div>
+
+  <div class="toolbar no-print">
+    <label>Status
+      <select id="pFilter">
+        <option value="">Todos</option>
+        <option value="novo">Novo</option>
+        <option value="atendimento">Em atendimento</option>
+        <option value="fechado">Fechado</option>
+      </select>
+    </label>
+    <button class="bt o sm" id="pReload">🔄 Atualizar</button>
+    <span class="hint" id="pWhen" style="margin:0"></span>
+    <div class="spacer"></div>
+    <span class="hint" style="margin:0">Os pedidos vêm do formulário do site em tempo real.</span>
+  </div>
+
+  <div class="card" id="pEmpty" style="display:none;text-align:center;padding:44px 22px">
+    <div style="font-size:34px;margin-bottom:8px">📭</div>
+    <h2>Nenhum pedido por aqui ainda</h2>
+    <p class="hint" style="margin-top:6px">Quando alguém preencher o formulário no site, o pedido aparece aqui.</p>
+    <a class="bt o sm" href="/" style="margin-top:14px">🌐 Abrir o site</a>
+  </div>
+
+  <div class="card" id="pCard" style="display:none">
+    <h2>Lista de pedidos</h2>
+    <p class="hint">Clique no status para atualizar. Use o botão do WhatsApp para responder direto.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Recebido</th><th>Cliente</th><th>Rota</th><th>Data</th>
+          <th>Pax</th><th>Status</th><th style="text-align:right">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="pBody"></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
 <div id="toast"></div>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="loginMask">
+  <div class="loginBox">
+    <div class="logo"><b>FANTUR</b><small>PAINEL DE GESTÃO</small></div>
+    <h2>Entrar no painel</h2>
+    <p class="sub">Use o e-mail e a senha cadastrados no Firebase.</p>
+    <label>E-mail
+      <input type="email" id="lgEmail" placeholder="voce@empresa.com" autocomplete="username" spellcheck="false">
+    </label>
+    <label>Senha
+      <input type="password" id="lgPass" placeholder="••••••••" autocomplete="current-password">
+    </label>
+    <div id="lgErr"></div>
+    <button class="bt" id="lgBtn">Entrar</button>
+    <p class="hint">Acesso restrito à equipe FANTUR.</p>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -477,9 +643,14 @@ function periodRange(type, val){
   return {s, e, label:new Date(y,m,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})};
 }
 function currentPeriod(prefix){
-  const type = document.getElementById(prefix+"PeriodType").value;
-  const val = document.getElementById(prefix+(type==="week"?"PeriodWeek":"PeriodMonth")).value;
-  return periodRange(type,val);
+  /* prefix "" => periodType / periodMonth / periodWeek
+     prefix "r" => rPeriodType / rPeriodMonth / rPeriodWeek */
+  const id = s => prefix ? prefix+s : s.charAt(0).toLowerCase()+s.slice(1);
+  const t = document.getElementById(id("PeriodType"));
+  const type = t ? t.value : "month";
+  const inp = document.getElementById(id(type==="week" ? "PeriodWeek" : "PeriodMonth"));
+  const val = inp ? inp.value : "";
+  return periodRange(type, val);
 }
 function tripsIn(r){
   return db.trips.filter(t=>{
@@ -489,7 +660,7 @@ function tripsIn(r){
 }
 
 /* ================== NAVEGAÇÃO ================== */
-const views = {dashboard:"view-dashboard", viagens:"view-viagens", manutencao:"view-manutencao", relatorios:"view-relatorios", depoimentos:"view-depoimentos"};
+const views = {dashboard:"view-dashboard", viagens:"view-viagens", manutencao:"view-manutencao", relatorios:"view-relatorios", depoimentos:"view-depoimentos", pedidos:"view-pedidos"};
 function go(v){
   document.querySelectorAll(".view").forEach(s=>s.classList.remove("on"));
   document.getElementById(views[v]).classList.add("on");
@@ -499,6 +670,10 @@ function go(v){
 }
 document.getElementById("nav").addEventListener("click", e=>{
   const b = e.target.closest("button[data-v]"); if(b) go(b.dataset.v);
+});
+/* atalhos com data-go (dashboard e cards) */
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-go]"); if(b) go(b.dataset.go);
 });
 document.getElementById("btnNova").onclick = ()=>{ go("viagens"); setTimeout(()=>document.getElementById("tDriver").focus(),80); };
 
@@ -598,6 +773,83 @@ function renderDashboard(){
     </div>`).join("");
 
   document.getElementById("alertsList").innerHTML = alerts.map(a=>`<div class="alert ${a.lvl}">${a.lvl==="r"?"⛔":a.lvl==="w"?"⚠️":"✅"} <div>${a.txt}</div></div>`).join("");
+
+  renderHomePedidos();
+}
+
+/* ============ DASHBOARD: pedidos em 1 olhar ============ */
+function renderHomePedidos(){
+  const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const list = (typeof window.getPedidos === "function") ? window.getPedidos() : [];
+  const novos = list.filter(p => (p.status||"novo")==="novo");
+  const n = novos.length;
+
+  /* badge no menu */
+  ["navBdg","qaBdg"].forEach(id=>{
+    const b = document.getElementById(id); if(!b) return;
+    b.textContent = n>99 ? "99+" : String(n);
+    b.classList.toggle("on", n>0);
+    b.classList.toggle("pulse", n>0);
+  });
+
+  /* barra de destaque */
+  const hi = document.getElementById("dashHi");
+  if (hi){
+    hi.classList.toggle("hot", n>0);
+    document.getElementById("hiN").textContent = n;
+    const t = document.getElementById("hiT"), s = document.getElementById("hiS");
+    if (n>0){
+      t.textContent = n===1 ? "1 pedido novo aguardando retorno" : n+" pedidos novos aguardando retorno";
+      const p0 = novos[0];
+      s.textContent = "Mais recente: "+(p0.nome||"—")+" · "+(p0.origem||"")+" → "+(p0.destino||"")+" · "+(p0.passageiros||"—")+" pax";
+    } else if (list.length){
+      t.textContent = "Nenhum pedido novo 👍";
+      s.textContent = list.length+" pedido(s) no total e todos já foram atendidos.";
+    } else {
+      t.textContent = "Nenhum pedido por enquanto";
+      s.textContent = "Quando alguém preencher o formulário do site, ele aparece aqui na hora.";
+    }
+  }
+
+  /* lista dos últimos */
+  const box = document.getElementById("homePedidos");
+  if (!box) return;
+  if (!list.length){
+    box.innerHTML = '<div class="empty">📭 Nenhum pedido recebido ainda. Assim que alguém preencher o formulário do site, ele aparece aqui.</div>';
+    return;
+  }
+  const e164 = v => { const d=String(v||"").replace(/\D/g,""); if(!d) return ""; return d.length<=11 ? "55"+d : (d.indexOf("55")===0? d : "55"+d); };
+  const telFmt = v => { const d=String(v||"").replace(/\D/g,"");
+    if(d.length===11) return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+    if(d.length===10) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+    return v||""; };
+  const when = v => { const d=new Date(v); return isNaN(d) ? esc(v) :
+    d.toLocaleDateString("pt-BR")+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); };
+
+  box.innerHTML = '<div class="plist">' + list.slice(0,5).map(p=>{
+    const st = p.status||"novo";
+    const cls = st==="novo" ? "new" : st==="atendimento" ? "warn" : "ok";
+    const lbl = st==="novo" ? "Novo" : st==="atendimento" ? "Em atendimento" : "Fechado";
+    const tel = e164(p.telefone);
+    const acts = [];
+    acts.push('<a class="ico g" href="https://wa.me/'+(tel||"5511977771497")+'?text='+
+      encodeURIComponent("Olá"+(p.nome?" "+p.nome:"")+"! Aqui é a FANTUR 💙\nRecebemos seu pedido de orçamento pelo site.\n\nRota: "+(p.origem||"")+" → "+(p.destino||"")+
+        "\nData: "+(p.ida||"")+(p.volta?" a "+p.volta:"")+"\nPassageiros: "+(p.passageiros||"—"))+
+      '" target="_blank" rel="noopener" title="WhatsApp do cliente">💬</a>');
+    if (tel) acts.push('<a class="ico" href="tel:+'+tel+'" title="Ligar">📞</a>');
+    if (p.email) acts.push('<a class="ico" href="mailto:'+esc(p.email)+'" title="Enviar e-mail">✉️</a>');
+
+    const rota = esc(p.origem||"—")+" → "+esc(p.destino||"—");
+    const meta = when(p.criadoEm)+" · "+esc(p.passageiros||"—")+" pax"+
+      (p.cidade ? " · "+esc(p.cidade) : (p.cep ? " · CEP "+esc(p.cep) : ""));
+
+    return '<div class="pitem">'+
+      '<div class="pi"><span class="pn">'+esc(p.nome||"—")+'</span>'+
+      '<span class="pr">'+rota+'</span>'+
+      '<span class="pr">'+meta+'</span></div>'+
+      '<span class="tag '+cls+'">'+lbl+'</span>'+
+      '<div class="pa">'+acts.join("")+'</div></div>';
+  }).join("") + '</div>';
 }
 
 /* ================== VIAGENS ================== */
@@ -827,6 +1079,7 @@ function renderAll(){
   if(which==="view-manutencao") renderFleet();
   if(which==="view-relatorios") renderReports();
   if(which==="view-depoimentos" && typeof depLoad==="function" && !depLoaded) depLoad();
+  if(which==="view-pedidos") renderPedidos();
 }
 function initDefaults(){
   const now = new Date(), p=n=>String(n).padStart(2,"0");
@@ -918,6 +1171,266 @@ document.getElementById("depSave").onclick = async ()=>{
 };
 document.getElementById("depPass").value = localStorage.getItem("dep_pass")||"";
 renderDep();
+
+/* ================== FIREBASE (login + pedidos) ================== */
+(function(){
+  const mask = document.getElementById("loginMask");
+  const lgErr = document.getElementById("lgErr");
+  const lgBtn = document.getElementById("lgBtn");
+
+  if (typeof firebase === "undefined") {
+    lgErr.textContent = "Não foi possível carregar o Firebase. Verifique a conexão e recarregue.";
+    lgErr.style.display = "block";
+    lgBtn.disabled = true;
+    return;
+  }
+
+  firebase.initializeApp({
+    apiKey: "AIzaSyA5I4FMznQ9rnjIa97MGGLQw97w5pUO7uA",
+    authDomain: "fantur-998f7.firebaseapp.com",
+    projectId: "fantur-998f7",
+    storageBucket: "fantur-998f7.firebasestorage.app",
+    messagingSenderId: "373045384247",
+    appId: "1:373045384247:web:e50b052e3c015cf2419bb2"
+  });
+
+  const fbAuth = firebase.auth();
+  const fbDb   = firebase.firestore();
+
+  let fbUser = null, pedidos = [], pedidosUnsub = null;
+
+  /* ---------- LOGIN ---------- */
+  function loginMsg(e) {
+    const c = (e && e.code) || "";
+    if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found")
+      return "E-mail ou senha incorretos.";
+    if (c === "auth/too-many-requests") return "Muitas tentativas. Aguarde alguns minutos.";
+    if (c === "auth/network-request-failed") return "Falha de conexão. Verifique sua internet.";
+    if (c === "auth/invalid-email") return "E-mail inválido.";
+    if (c === "auth/operation-not-allowed") return "Login por e-mail/senha não está habilitado no Firebase.";
+    if (c === "auth/user-disabled") return "Esta conta foi desativada.";
+    return "Não foi possível entrar. (" + (c || "erro desconhecido") + ")";
+  }
+
+  async function doLogin() {
+    const email = document.getElementById("lgEmail").value.trim();
+    const pass  = document.getElementById("lgPass").value;
+    lgErr.style.display = "none";
+    if (!email || !pass) {
+      lgErr.textContent = "Preencha e-mail e senha.";
+      lgErr.style.display = "block";
+      return;
+    }
+    lgBtn.disabled = true;
+    lgBtn.textContent = "Entrando…";
+    try {
+      await fbAuth.signInWithEmailAndPassword(email, pass);
+      document.getElementById("lgPass").value = "";
+    } catch (e) {
+      lgErr.textContent = loginMsg(e);
+      lgErr.style.display = "block";
+    }
+    lgBtn.disabled = false;
+    lgBtn.textContent = "Entrar";
+  }
+  lgBtn.onclick = doLogin;
+  document.getElementById("lgPass").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+  document.getElementById("lgEmail").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+
+  document.getElementById("btnSair").onclick = () => fbAuth.signOut();
+
+  /* ---------- PEDIDOS ---------- */
+  const ST = { novo: "Novo", atendimento: "Em atendimento", fechado: "Fechado" };
+
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function fmtDate(s) {
+    if (!s) return "—";
+    const d = new Date(s);
+    return isNaN(d) ? esc(s) : d.toLocaleDateString("pt-BR");
+  }
+  function fmtWhen(s) {
+    if (!s) return "—";
+    const d = new Date(s);
+    if (isNaN(d)) return esc(s);
+    return d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  /* ---------- formatação de contato do cliente ---------- */
+  function fmtDoc(v) {
+    const d = String(v || "").replace(/\D/g, "");
+    if (d.length === 14) return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+    if (d.length === 11) return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4");
+    return v || "—";
+  }
+  function fmtTel(v) {
+    const d = String(v || "").replace(/\D/g, "");
+    if (d.length === 11) return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
+    if (d.length === 10) return "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6);
+    return v || "—";
+  }
+  /* número em formato E.164 (com 55) */
+  function e164(v) {
+    const d = String(v || "").replace(/\D/g, "");
+    if (!d) return "";
+    if (d.length <= 11) return "55" + d;
+    return d.indexOf("55") === 0 ? d : "55" + d;
+  }
+
+  /* endereço completo do embarque */
+  function addrLines(p) {
+    const l = [];
+    const rua = [p.endereco, p.bairro].filter(Boolean).join(", ");
+    if (rua) l.push(rua);
+    const cid = p.cidade || "";
+    const cep = String(p.cep || "").replace(/\D/g, "");
+    const cepF = cep.length === 8 ? cep.slice(0,5) + "-" + cep.slice(5) : (p.cep || "");
+    if (cid && cepF) l.push(cid + " · CEP " + cepF);
+    else if (cid) l.push(cid);
+    else if (cepF) l.push("CEP " + cepF);
+    return l;
+  }
+
+  /* WhatsApp direto para o CLIENTE */
+  function waCliente(p) {
+    const n = e164(p.telefone) || "5511977771497";
+    const lines = [
+      "Olá" + (p.nome ? " " + p.nome : "") + "! Aqui é a FANTUR 💙",
+      "Recebemos seu pedido de orçamento pelo site.",
+      "",
+      "Rota: " + (p.origem || "") + " → " + (p.destino || ""),
+      "Data: " + (p.ida || "") + (p.volta ? " a " + p.volta : ""),
+      "Passageiros: " + (p.passageiros || "—"),
+      "",
+      "Pode confirmar algumas informações?"
+    ];
+    return "https://wa.me/" + n + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function telCliente(p) {
+    const n = e164(p.telefone);
+    return n ? "tel:+" + n : "";
+  }
+
+  function renderPedidos() {
+    const body = document.getElementById("pBody");
+    if (!body) return;
+
+    const cnt = k => pedidos.filter(p => (p.status || "novo") === k).length;
+    const total = pedidos.length;
+    document.getElementById("pTotal").textContent     = total;
+    document.getElementById("pNovos").textContent     = cnt("novo");
+    document.getElementById("pAndamento").textContent = cnt("atendimento");
+    document.getElementById("pFechados").textContent  = cnt("fechado");
+
+    const f = document.getElementById("pFilter").value;
+    const list = pedidos.filter(p => !f || (p.status || "novo") === f);
+
+    document.getElementById("pEmpty").style.display = total ? "none" : "block";
+    document.getElementById("pCard").style.display  = total ? "block" : "none";
+
+    body.innerHTML = list.map(p => {
+      const st = p.status || "novo";
+      const rota = esc(p.origem) + " → " + esc(p.destino);
+      const data = fmtDate(p.ida) + (p.volta ? " → " + fmtDate(p.volta) : "");
+      const tel  = telCliente(p);
+      const mail = p.email ? "mailto:" + esc(p.email) : "";
+
+      const cli = '<div class="cli">' +
+        "<b>" + esc(p.nome || "—") + "</b>" +
+        "<small>" + esc(fmtDoc(p.documento)) + "</small>" +
+        (mail ? '<small><a href="' + mail + '">' + esc(p.email) + "</a></small>" : "") +
+        (tel  ? "<small>" + esc(fmtTel(p.telefone)) + "</small>" : "") +
+        addrLines(p).map(a => "<small>📍 " + esc(a) + "</small>").join("") +
+        "</div>";
+
+      const acts = [];
+      acts.push('<a class="ico g" href="' + waCliente(p) + '" target="_blank" rel="noopener" title="WhatsApp do cliente">💬</a>');
+      if (tel)  acts.push('<a class="ico" href="' + tel + '" title="Ligar para o cliente">📞</a>');
+      if (mail) acts.push('<a class="ico" href="' + mail + '" title="Enviar e-mail">✉️</a>');
+      acts.push('<button class="ico r" data-del="' + esc(p.id) + '" title="Excluir pedido">🗑</button>');
+
+      return "<tr>" +
+        "<td>" + fmtWhen(p.criadoEm) + "</td>" +
+        "<td>" + cli + "</td>" +
+        "<td><b>" + rota + "</b><br><small style=\"color:var(--mut)\">" + esc(p.tipo || "—") + "</small></td>" +
+        "<td>" + data + "</td>" +
+        "<td>" + esc(p.passageiros) + "</td>" +
+        '<td><select data-st="' + esc(p.id) + '">' +
+          Object.keys(ST).map(k => '<option value="' + k + '"' + (k === st ? " selected" : "") + ">" + ST[k] + "</option>").join("") +
+        "</select></td>" +
+        '<td style="text-align:right;white-space:nowrap">' + acts.join(" ") + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  function startPedidos() {
+    if (pedidosUnsub) return;
+    pedidosUnsub = fbDb.collection("pedidos").orderBy("criadoEm", "desc").limit(200).onSnapshot(snap => {
+      pedidos = snap.docs.map(d => Object.assign({}, d.data(), { id: d.id }));
+      renderPedidos();
+      if (typeof renderHomePedidos === "function") renderHomePedidos();
+      document.getElementById("pWhen").textContent = "Atualizado às " +
+        new Date().toLocaleTimeString("pt-BR");
+    }, err => {
+      toast("Erro ao receber pedidos: " + (err.message || err));
+    });
+  }
+
+  /* o dashboard (fora deste escopo) precisa ler os pedidos */
+  window.getPedidos = () => pedidos;
+
+  document.getElementById("pBody").addEventListener("change", async e => {
+    const el = e.target;
+    if (!el.dataset || !el.dataset.st) return;
+    try {
+      await fbDb.collection("pedidos").doc(el.dataset.st).update({ status: el.value });
+      toast("Status atualizado.");
+    } catch (err) {
+      toast("Erro: " + (err.message || err));
+      renderPedidos();
+    }
+  });
+
+  document.getElementById("pBody").addEventListener("click", async e => {
+    const b = e.target.closest("[data-del]");
+    if (!b) return;
+    if (!confirm("Excluir este pedido?")) return;
+    try {
+      await fbDb.collection("pedidos").doc(b.dataset.del).delete();
+      toast("Pedido excluído.");
+    } catch (err) {
+      toast("Erro: " + (err.message || err));
+    }
+  });
+
+  document.getElementById("pFilter").onchange = renderPedidos;
+  document.getElementById("pReload").onclick = () => {
+    if (pedidosUnsub) { pedidosUnsub(); pedidosUnsub = null; }
+    startPedidos();
+    toast("Atualizando…");
+  };
+
+  /* expõe para o renderAll() que fica fora deste escopo */
+  window.renderPedidos = renderPedidos;
+
+  /* ---------- ESTADO DA SESSÃO ---------- */
+  fbAuth.onAuthStateChanged(u => {
+    fbUser = u || null;
+    document.getElementById("hdWho").textContent = u ? (u.email || "") : "";
+    if (u) {
+      mask.classList.add("off");
+      startPedidos();
+      toast("Bem-vindo, " + (u.email || "").split("@")[0] + "!");
+    } else {
+      mask.classList.remove("off");
+      if (pedidosUnsub) { pedidosUnsub(); pedidosUnsub = null; }
+      pedidos = [];
+      renderPedidos();
+    }
+  });
+})();
 
 renderAll();
 </script>
